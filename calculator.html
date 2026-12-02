@@ -6,7 +6,7 @@
 <title>Широкоформатний друк</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="app.css?v=18">
+<link rel="stylesheet" href="app.css?v=19">
 </head>
 <body>
 
@@ -32,11 +32,11 @@
 
 <script>
 // нова версія сайту: браузер міг узяти сторінку з кешу — перевіряємо номер збірки й перезавантажуємо
-(function(){ var B='18'; if(B.indexOf('__')===0) return; fetch('version.txt?t='+Date.now(),{cache:'no-store'}).then(function(r){ return r.ok?r.text():''; }).then(function(v){ v=(v||'').trim(); var u=new URL(location.href);
+(function(){ var B='19'; if(B.indexOf('__')===0) return; fetch('version.txt?t='+Date.now(),{cache:'no-store'}).then(function(r){ return r.ok?r.text():''; }).then(function(v){ v=(v||'').trim(); var u=new URL(location.href);
   if(v&&v!==B&&u.searchParams.get('b')!==v){ u.searchParams.set('b',v); location.replace(u.toString()); } }).catch(function(){}); })();
 </script>
-<script src="shared.js?v=18"></script>
-<script src="viewer.js?v=18"></script>
+<script src="shared.js?v=19"></script>
+<script src="viewer.js?v=19"></script>
 <script>
 /* =====================================================================
    РЕНДЕР
@@ -142,7 +142,7 @@ function renderSize(){
 function splitOf(c,ts){
   const lim=c.kind==='roll'&&c.mats.some(m=>m.rolls)?printLimit(c):Infinity; if(Math.min(ts.w,ts.h)<=lim+1e-9) return null;
   const ov=c.big==='weld'?4:(CFG.overlap??20)/10, need=L=>L<=lim+1e-9?1:Math.ceil((L-ov)/(lim-ov)), nV=need(ts.w), nH=need(ts.h), dir=S.opts.split||0;
-  const vert=dir===1?true:dir===2?false:nV<=nH; return {vert,n:vert?nV:nH,ov};
+  const vert=c.big==='weld'?true:dir===1?true:dir===2?false:nV<=nH; return {vert,n:vert?nV:nH,ov};
 }
 function partsInfo(c){ const s=curSizes()[0]; if(!s) return ''; const x=splitOf(c,techSizes([s])[0]); return x?`${x.n} част. з ${c.big==='weld'?'спайкою':'нахльостом'} ${x.ov*10} мм`:''; }
 function renderPreview(){
@@ -193,7 +193,7 @@ function renderPreview(){
 function optHint(def,ch){
   const s=curSizes()[0]; if(!s||!ch) return '';
   const per=2*(s.w+s.h)/100;
-  if(def.id==='eyelDia'){ const ey=OPT.eyel.c[S.opts.eyel||0]; if(!ey.pos) return ''; const n=eyeletCount(s,ey.pos,OPT.eyelStep.c[S.opts.eyelStep??4].step); return `+ ${fmt(ch.ep)} x ${n} = ${fmt(ch.ep*n)} грн`; }
+  if(def.id==='eyelDia'){ const ey=OPT.eyel.c[S.opts.eyel||0]; if(!ey.pos&&!ey.marks) return ''; const n=ey.marks?Math.max(0,Math.round(+(S.opts.eyelN??OPT.eyelN.def)||0)):eyeletCount(s,ey.pos,OPT.eyelStep.c[S.opts.eyelStep??4].step); return `+ ${fmt(ch.ep)} x ${n} = ${fmt(ch.ep*n)} грн`; }
   if(ch.k) return '';
   if(!ch.per) return '';
   const minT=ch.min?` (мінімум ${fmt1(ch.min)} грн)`:'';
@@ -216,7 +216,7 @@ function renderOpts(){
     const val=o[def.id]??def.def??0; let ctl='';
     if(def.t==='select') ctl=`<select class="sel" data-o="${def.id}">${def.c.map((ch,i)=>`<option value="${i}" ${i===val?'selected':''}>${ch.l}</option>`).join('')}</select>`;
     else if(def.t==='chips') ctl=`<div class="chips">${def.c.map((ch,i)=>`<div class="chip ${i===val?'on':''}" data-o="${def.id}" data-v="${i}">${ch.l==='Ні'?I.no:''}${ch.l}</div>`).join('')}</div>`;
-    else if(def.t==='num') ctl=`<input class="inline-in" type="number" min="20" step="10" data-on="${def.id}" value="${o[def.id]??def.def??''}" aria-label="${esc(def.l)}"> мм`;
+    else if(def.t==='num') ctl=`<input class="inline-in" type="number" min="${def.u==='шт'?0:20}" step="${def.u==='шт'?1:10}" data-on="${def.id}" value="${o[def.id]??def.def??''}" aria-label="${esc(def.l)}"> ${def.u||'мм'}`;
     else if(def.t==='plotlen'){ const p=S.plotLen;
       ctl=`<div style="display:grid;gap:8px">
         <label class="radio"><input type="radio" name="pl" value="0" ${p.mode===0?'checked':''}>Я знаю довжину: <input class="inline-in" data-pl="len" type="number" value="${p.len}"> мм</label>
@@ -225,12 +225,14 @@ function renderOpts(){
     const hint=def.c?optHint(def,def.c[val]):'';
     h+=`<div class="opt ${def.sub?'sub':''}"><div class="ol">${def.l}${def.note?`<div style="font-size:11.5px;color:var(--muted);font-weight:400">${def.note}</div>`:''}</div><div class="ctl">${ctl}${hint?`<span class="hint">${hint}</span>`:''}</div></div>`;
   }
+  if(S.cat==='banner'){ const W=[...new Set(c.mats.filter(m=>!m.na).flatMap(m=>m.rolls))].sort((a,b)=>a-b), rv=+o.rollW||0;
+    h+=`<div class="opt"><div class="ol">Ширина рулону<div style="font-size:11.5px;color:var(--muted);font-weight:400">На яку ширину викладати. «Авто» — найменше відходу</div></div><div class="ctl"><select class="sel" data-rollw>${['<option value="0">Авто</option>',...W.map(w=>`<option value="${w}" ${w===rv?'selected':''}>${w*10} мм</option>`)].join('')}</select></div></div>`; }
   if(isBigItem()){
     const v=o.big||0;
-    const ch=c.big==='weld'?['Пропайка швів +80 грн м/пог (вертикальне по вужчій стороні) (+ 1 день до терміну друку)','Віддати частинами']:['Віддати частинами'];
+    const ch=c.big==='weld'?['Так — пропайка швів +80 грн/м пог. (+1 день до терміну)','Ні — віддати частинами']:['Віддати частинами'];
     const sp=o.split||0, lim=printLimit(c), pi=partsInfo(c);
-    h+=`<div class="opt"><div class="ol">Великий розмір<div style="font-size:11.5px;color:var(--muted);font-weight:400">Ширина друку — до ${Math.round(lim*10)} мм (екосольвент і УФ — до ${Math.max(...Object.values(CFG.printMax))} мм). Ширший виріб друкується частинами${pi?`: ${pi}`:''}</div></div><div class="ctl"><div class="chips">${ch.map((t,i)=>`<div class="chip ${i===v?'on':''}" data-o="big" data-v="${i}">${t}</div>`).join('')}</div></div></div>
-     <div class="opt sub"><div class="ol">Як ділити</div><div class="ctl"><div class="chips">${['Автоматично — менше частин','Уздовж (вертикальні шви)','Упоперек (горизонтальні шви)'].map((t,i)=>`<div class="chip ${i===sp?'on':''}" data-o="split" data-v="${i}">${t}</div>`).join('')}</div></div></div>`;
+    h+=`<div class="opt"><div class="ol">${c.big==='weld'?'Пропайка швів':'Великий розмір'}<div style="font-size:11.5px;color:var(--muted);font-weight:400">Ширина друку — до ${Math.round(lim*10)} мм (екосольвент і УФ — до ${Math.max(...Object.values(CFG.printMax))} мм). Ширший виріб друкується частинами${pi?`: ${pi}`:''}${c.big==='weld'?'. Шви тільки вертикальні':''}</div></div><div class="ctl"><div class="chips">${ch.map((t,i)=>`<div class="chip ${i===v?'on':''}" data-o="big" data-v="${i}">${t}</div>`).join('')}</div></div></div>
+     ${c.big==='weld'?'':`<div class="opt sub"><div class="ol">Як ділити</div><div class="ctl"><div class="chips">${['Автоматично — менше частин','Уздовж (вертикальні шви)','Упоперек (горизонтальні шви)'].map((t,i)=>`<div class="chip ${i===sp?'on':''}" data-o="split" data-v="${i}">${t}</div>`).join('')}</div></div></div>`}`;
   }
   $('#optCard').innerHTML=h;
 }
@@ -239,10 +241,11 @@ function renderFilter(){
   const c=curCat(), f=S.f;
   const selMats=[...f.mats].map(i=>c.mats[i]);
   const qAvail=k=>(selMats.length?selMats:c.mats.filter(m=>!m.na)).some(m=>m.pr[k]!=null);
-  const mAvail=m=>!m.na&&(!f.q.size||[...f.q].some(k=>m.pr[k]!=null));
+  const lamNo=m=>S.cat==='banner'&&/ламінован/i.test(m.n)&&((S.opts.pocket||0)>0||(isBigItem()&&(S.opts.big||0)===0));
+  const mAvail=m=>!m.na&&!lamNo(m)&&(!f.q.size||[...f.q].some(k=>m.pr[k]!=null));
   const qLab=(c.qLabel||'Якість друку');
   let h=`<div class="card-h"><h2>Фільтр (вибір, порівняння)</h2><button class="ghost" id="fReset">Скинути</button></div>`;
-  if(c.mats.length>1) h+=`<div class="frow"><div class="fname ${f.mats.size&&f.mats.size===c.mats.filter(m=>!m.na).length?'on':''}" data-all="mats">${f.mats.size?'Обрати всі<br>матеріали':'Матеріал'}</div><div class="fbtns">${c.mats.map((m,i)=>`<button class="fb ${f.mats.has(i)?'on':''} ${mAvail(m)?'':'dis'}" data-f="mats" data-v="${i}" data-tip="${esc(m.t)}${m.na?'\nНемає в наявності':''}">${m.n}${m.na?'<span class="na">немає в наявності</span>':''}</button>`).join('')}</div></div>`;
+  if(c.mats.length>1) h+=`<div class="frow"><div class="fname ${f.mats.size&&f.mats.size===c.mats.filter(m=>!m.na).length?'on':''}" data-all="mats">${f.mats.size?'Обрати всі<br>матеріали':'Матеріал'}</div><div class="fbtns">${c.mats.map((m,i)=>`<button class="fb ${f.mats.has(i)?'on':''} ${mAvail(m)?'':'dis'}" data-f="mats" data-v="${i}" data-tip="${esc(m.t)}${m.na?'\nНемає в наявності':''}${lamNo(m)?'\nЛамінований банер не зварюється: недоступний з кишенями та швами':''}">${m.n}${m.na?'<span class="na">немає в наявності</span>':lamNo(m)?'<span class="na">не для швів і кишень</span>':''}</button>`).join('')}</div></div>`;
   if(c.lam) h+=`<div class="frow"><div class="fname" data-all="lam">Ламінація</div><div class="fbtns">${c.lam.map((l,i)=>`<button class="fb ${f.lam.has(i)?'on':''}" data-f="lam" data-v="${i}" data-tip="${esc(l.t)}">${l.n}</button>`).join('')}</div></div>`;
   h+=`<div class="frow"><div class="fname" data-all="q">${f.q.size?'Обрати всі<br>типи друку':qLab}</div><div class="fbtns">${c.q.map(k=>`<button class="fb ${f.q.has(k)?'on':''} ${qAvail(k)?'':'dis'}" data-f="q" data-v="${k}" data-tip="${esc(Q[k].t)}">${Q[k].n}</button>`).join('')}</div></div>`;
   if(S.termsOn) h+=`<div class="frow"><div class="fname ${f.terms.size?'':'on'}" data-all="terms">Термін друку</div><div class="fbtns">${TERMS[c.terms].map(t=>`<button class="fb ${f.terms.has(t.id)?'on':''}" data-f="terms" data-v="${t.id}" data-tip="${'Друк за '+(t.s||t.n)}">${t.n}${t.s?`<small>${t.s}</small>`:''}</button>`).join('')}</div></div>`;
@@ -442,6 +445,7 @@ app.addEventListener('change',e=>{
   const t=e.target;
   if(t.id==='stdSel'){ S.std=+t.value; S.sizes=[]; renderSize(); refresh(true); return; }
   if(t.id==='sideTir'){ S.sideTir=Math.max(1,Math.floor(+t.value)||1); renderSide(); return; }
+  if(t.dataset.rollw!=null){ S.opts.rollW=+t.value; refresh(true); return; }
   if(t.dataset.on){ S.opts[t.dataset.on]=Math.max(0,+t.value||0); refresh(); return; }
   if(t.dataset.o){ S.opts[t.dataset.o]=+t.value; refresh(true); return; }
   if(t.name==='sm'){ S.standMode=+t.value; refresh(); return; }

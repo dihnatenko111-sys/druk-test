@@ -61,16 +61,18 @@ const TERMS = {
 // per: piece | perim (за м пог. периметра) | perimCm | area (м²) | pocket | perimTh (залежить від товщини)
 const OPT = {
   bannerTwo:{id:'two',l:'Друк з двох сторін',t:'select',c:[{l:'Ні'},{l:'Книгою на спільні люверси',k:2}]},
-  bannerCut:{id:'cut',l:'Порізка',t:'select',def:1,c:[{l:'Ні — відвантаження в рулоні'},{l:'Ручна порізка в розмір',p:8,per:'perim'}]},
+  bannerCut:{id:'cut',l:'Порізка в розмір',t:'select',def:1,c:[{l:'Ні'},{l:'Так',p:8,per:'perim'}]},
   eyel:{id:'eyel',l:'Люверсовка',t:'select',c:[
-    {l:'Ні'},{l:'По периметру',pos:'trbl'},{l:'По міткам в макеті',pos:'trbl'},{l:'По кутам',pos:'c4'},
+    {l:'Ні'},{l:'По периметру',pos:'trbl'},{l:'По міткам в макеті',marks:1},{l:'По кутам',pos:'c4'},
     {l:'По кутам та середині',pos:'c8'},{l:'Тільки зверху',pos:'t'},{l:'Тільки знизу',pos:'b'},
     {l:'Зверху та знизу',pos:'tb'},{l:'Зліва та справа',pos:'lr'}]},
   eyelType:{id:'eyelType',l:'Люверсовка',t:'select',sub:1,when:o=>o.eyel>0,c:[{l:'З підворотом країв'},{l:'Без підворота'},{l:'Без підворота з підкладкою під люверси'}]},
   eyelDia:{id:'eyelDia',l:'Люверси',t:'select',sub:1,when:o=>o.eyel>0,c:[{l:'Стандартні',ep:4.5}]},
-  eyelStep:{id:'eyelStep',l:'Крок між люверсами',t:'select',sub:1,def:4,when:o=>o.eyel>0&&o.eyel!==3&&o.eyel!==4,
+  eyelStep:{id:'eyelStep',l:'Крок між люверсами',t:'select',sub:1,def:4,when:o=>o.eyel>0&&o.eyel!==2&&o.eyel!==3&&o.eyel!==4,
     c:[100,150,200,250,300,350,400,450,500].map(v=>({l:v+' мм'+(v===300?' — стандарт':''),step:v/10}))},
-  hem:{id:'hem',l:'Пропайка швів (підворот)',t:'select',c:[{l:'Ні'},{l:'По периметру',p:80,per:'perim'}]},
+  eyelN:{id:'eyelN',l:'Кількість люверсів за мітками',t:'num',u:'шт',sub:1,def:8,when:o=>o.eyel===2,note:'Скільки міток люверсів у вашому макеті'},
+  hem:{id:'hem',l:'Підворот по периметру',t:'select',note:'Пропайка країв, окремо від швів між частинами',c:[{l:'Ні'},{l:'Так',p:80,per:'perim'}]},
+  pack:{id:'pack',l:'Відвантаження',t:'select',c:[{l:'Рулон'},{l:'Конверт (складений)'}]},
   pocket:{id:'pocket',l:'Кишеня під трубу',t:'select',c:[{l:'Ні'},
     ...[['Тільки зверху','t'],['Тільки знизу','b'],['Тільки зліва','l'],['Тільки справа','r'],['Зверху та знизу','tb'],['Зліва та справа','lr']].map(([l,s])=>({l,p:30,per:'pocket',sides:s}))]},
   pocketH:{id:'pocketH',l:'Висота кишені',t:'chips',sub:1,def:1,when:o=>o.pocket>0,note:'Припуск на кишеню додається до техрозміру',c:[{l:'50 мм',h:50},{l:'100 мм',h:100},{l:'150 мм',h:150},{l:'Своя висота'}]},
@@ -115,10 +117,9 @@ const CATS = {
         fx:{'841x1189':{sol:78,eco:120},'594x841':{sol:40,eco:60},'420x594':{sol:20,eco:30},'297x420':{sol:10,eco:15},'1200x1800':{sol:200,eco:250}}},
       {n:'Папір Blueback',t:'Папір Blueback, задня сторона синя',rolls:[126,156],waste:20,cost:20,pr:{sol:45},
         fx:{'841x1189':{sol:48},'594x841':{sol:24},'420x594':{sol:12},'297x420':{sol:6},'1200x1800':{sol:110},'6000x3000':{sol:600}}},
-      {n:'Поліман',t:'Поліман',rolls:[126,315],waste:0,cost:0,pr:{sol:210},fx:{'1200x1800':{sol:500},'3140x2320':{sol:1350}}},
-      {n:'Банер литий 440 г',t:'Банер литий 440 г/м²',rolls:[110, 127, 137, 160, 220, 250, 320],waste:80,cost:80,pr:{sol:160},fx:{'6000x3000':{sol:3400}}},
+      {n:'Поліман',t:'Поліман',rolls:[126,315],waste:120,cost:120,pr:{sol:210},fx:{'1200x1800':{sol:500},'3140x2320':{sol:1350}}},
     ],
-    opts:[]},
+    opts:['paperCut']},
   banner:{n:'Банер',d:'Банерні вивіски, розтяжки, тенти, брандмауери…',kind:'roll',ico:'banner',terms:'std',big:'weld',
     std:[[800,1800,'Х-баннер'],[800,2000,'Roll-up'],[1000,2000],[1200,1800,'Сіті формат'],[1500,2500],[2300,2600,'Pop-up'],[3000,2000,'Press wall'],[6000,3000,'Бігборд']],
     q:['sol','eco','uv'],
@@ -130,14 +131,14 @@ const CATS = {
       {n:'Банер литий 510 г (Back Lit)',t:'Банер литий 510 г/м², Back Lit',rolls:[110, 127, 137, 160, 220, 250, 320],waste:0,cost:0,pr:{},na:1},
       {n:'Банерна сітка Mesh',t:'Банерна сітка Mesh',rolls:[220,250,320],waste:107.5,cost:107.5,pr:{sol:185}},
     ],
-    opts:['bannerCut','eyel','eyelType','eyelDia','eyelStep','hem','pocket','pocketH','pocketHc']},
+    opts:['bannerCut','eyel','eyelType','eyelDia','eyelStep','eyelN','hem','pocket','pocketH','pocketHc','pack']},
   film:{n:'Плівка',d:'Наліпки, плівка для обклеювання вітрин, вивісок, авто…',kind:'roll',ico:'film',terms:'std',big:'parts',
     std:[[210,297,'А4'],[297,420,'А3'],[420,594,'А2'],[594,841,'А1'],[841,1189,'А0'],[1200,1800,'Сіті формат']],
     q:['sol','eco','uv','uvw','uvwc'],
     mats:[
-      {n:'Плівка біла мат/глянець (Orajet 3640)',t:'Плівка біла матова / глянцева, Orajet 3640',rolls:[105,126,137,160],waste:100,cost:100,pr:{sol:180,eco:200,uv:360}},
-      {n:'Плівка прозора мат/глянець (Orajet 3640)',t:'Плівка прозора матова / глянцева, Orajet 3640',rolls:[105,126,137,160],waste:100,cost:100,pr:{sol:180,eco:200,uv:360,uvw:500,uvwc:650}},
-      {n:'Плівка Блекаут (Orajet 3641)',t:'Плівка Блекаут біла глянець, сірий клей, Orajet 3641',rolls:[105,126,137,160],waste:115,cost:115,pr:{sol:200,eco:220}},
+      {wl:200,n:'Плівка біла мат/глянець (Orajet 3640)',t:'Плівка біла матова / глянцева, Orajet 3640',rolls:[105,126,137,160],waste:100,cost:100,pr:{sol:180,eco:200,uv:360}},
+      {wl:200,n:'Плівка прозора мат/глянець (Orajet 3640)',t:'Плівка прозора матова / глянцева, Orajet 3640',rolls:[105,126,137,160],waste:100,cost:100,pr:{sol:180,eco:200,uv:360,uvw:500,uvwc:650}},
+      {wl:220,n:'Плівка Блекаут (Orajet 3641)',t:'Плівка Блекаут біла глянець, сірий клей, Orajet 3641',rolls:[105,126,137,160],waste:115,cost:115,pr:{sol:200,eco:220}},
       {n:'Автоплівка (литий вініл)',t:'Автоплівка литого типу для обклеювання авто, кривих поверхонь',rolls:[137,152],waste:250,cost:250,pr:{sol:380,eco:420}},
       {n:'Плівка перфорована (One Way Vision)',t:'Плівка перфорована One Way Vision',rolls:[106,127,152],waste:140,cost:140,pr:{sol:210,eco:230}},
       {n:'Плівка кольорова для висічки (Orajet 641)',t:'Плівка Orajet 641 кольорова для висічки',rolls:[100],waste:300,cost:300,pr:{sol:400,eco:400}},
@@ -149,7 +150,7 @@ const CATS = {
     mats:[
       {n:'Папір City-light (білий)',t:'Папір City-light, білий',rolls:[125,160],waste:35,cost:35,pr:{sol:75,eco:115}},
       {n:'Папір Blueback',t:'Папір Blueback, задня сторона синя',rolls:[126,156],waste:20,cost:20,pr:{sol:45}},
-      {n:'Поліман',t:'Поліман',rolls:[126,315],waste:0,cost:0,pr:{sol:210,eco:245}},
+      {n:'Поліман',t:'Поліман',rolls:[126,315],waste:120,cost:120,pr:{sol:210,eco:245}},
     ],
     opts:['paperCut']},
   custom:{n:'Індивідуальне замовлення',d:'Замовити прорахунок комплексного або нестандартного замовлення',kind:'form',ico:'custom'},
@@ -208,6 +209,8 @@ const pwKey=m=>/сітка|Mesh/i.test(m.n)?'mesh':/^Банер/.test(m.n)?'bann
 for(const id in CATS) for(const m of CATS[id].mats||[]){ const k=pwKey(m); if(!k||!m.rolls) continue; m.pw=JSON.parse(JSON.stringify(PW_TABLE[k])); m.rolls=Object.keys(PW_TABLE[k]).map(Number); }
 // ширина задруківки рулону W: з таблиці матеріалу або рулон мінус поле з обох боків; mode: p — звичайна, h — з підворотами, l — з ламінацією
 function pwOf(cat,mat,W,mode){ const r=mat.pw&&mat.pw[W]; if(r){ if(mode==='h'&&r[1]!=null) return r[1]; if(mode==='l'&&r[2]!=null) return r[2]; if(r[0]!=null) return r[0]; } return W-2*marginFor(cat,mat); }
+// яку ширину виробу вміщає рулон: банер без підворотів на найширшому (або вибраному) рулоні — до повної ширини рулону
+function fitW(cat,mat,W,mode){ const p=pwOf(cat,mat,W,mode); return cat.big==='weld'&&mode==='p'&&mat.rolls&&W===Math.max(...mat.rolls)?Math.max(p,W):p; }
 // який режим ширини обрав клієнт
 const curPwm=()=>{ const o=S.opts||{}; if(S.cat==='banner'&&((o.eyel>0&&(o.eyelType||0)===0)||o.hem>0)) return 'h'; if(S.cat==='canvas'&&S.vid===0) return 'h'; if(S.cat==='film'&&o.lamF>0) return 'l'; return 'p'; };
 const ORDER=['posters','banner','film','paper','canvas','custom','pvh','foam','comp','acril','stands'];
@@ -274,13 +277,15 @@ const marginFor = (cat,mat) => mat&&mat.margin!=null ? mat.margin : (cat.kind===
 // Розбивка на частини, якщо виріб не влазить у найширший рулон / лист
 function splitItems(sizes, cat, mat, m, dir=0, pwm='p'){
   const ov = cat.big==='weld' ? 4 : (CFG.overlap??20)/10; // спайка банера 40 мм, нахльост частин — з налаштувань
-  const A = mat.rolls ? Math.max(...mat.rolls.map(W=>pwOf(cat,mat,W,pwm))) : Math.max(...mat.sheet) - 2*m;
+  const A = mat.rolls ? Math.max(...mat.rolls.map(W=>fitW(cat,mat,W,pwm))) : Math.max(...mat.sheet) - 2*m;
   const B = mat.rolls ? Infinity : Math.min(...mat.sheet) - 2*m;
   const need=(len,lim)=> len<=lim ? 1 : (lim<=ov ? Infinity : Math.ceil((len-ov)/(lim-ov)));
   return sizes.map(s=>{
     let best=null;
     const ors=dir===1?[[s.w,s.h]]:dir===2?[[s.h,s.w]]:[[s.w,s.h],[s.h,s.w]];
     for (const [p,q] of ors){ const c=need(p,A), k=need(q,B); if(!best||c*k<best.n) best={p,q,c,k,n:c*k}; }
+    // dir 3 (банер): якщо без поділу не вийде — тільки вертикальні шви, ділимо ширину
+    if(dir===3&&best.n>1){ const c=need(s.w,A), k=need(s.h,B); best={p:s.w,q:s.h,c,k,n:c*k}; }
     if(!isFinite(best.n)&&dir) return splitItems([s],cat,mat,m,0,pwm)[0];
     if(!isFinite(best.n)) return {err:true};
     const {p,q,c,k,n}=best;
@@ -328,7 +333,7 @@ function layout(cat, mat, sizes, mult, mode={}){
   if(mat.rolls&&!nest){
     // як у робочій таблиці: виріб займає всю ширину рулону, довжина = сторона виробу + запас
     for(const W of mat.rolls){ let L=0, ok=true; const rects=[];
-      for(const sz of sp){ const o=[[sz.pw,sz.ph],[sz.ph,sz.pw]].filter(([a])=>a<=pwOf(cat,mat,W,pwm)+1e-9).sort((x,y)=>x[1]-y[1])[0]; if(!o){ ok=false; break; }
+      for(const sz of sp){ const o=[[sz.pw,sz.ph],[sz.ph,sz.pw]].filter(([a])=>a<=fitW(cat,mat,W,pwm)+1e-9).sort((x,y)=>x[1]-y[1])[0]; if(!o){ ok=false; break; }
         const n=mult*sz.parts; for(let i=0;i<n&&rects.length<300;i++) rects.push({x:0,y:L+i*(o[1]+add),w:W,h:o[1]+add,ia:o[0],ib:o[1]});
         L+=n*(o[1]+add); }
       if(!ok) continue; const used=W*L/1e4; if(!best||used<best.used-1e-9) best={kind:'roll',W,L,used,rects}; }
@@ -390,7 +395,7 @@ function optionsCost(cat,sizes,mult,mat){
         case 'perimTh': { const pc=CFG.pvhCut||{base:1.98,perMm:0.66}; c+=(pc.base+((mat.th||1)-1)*pc.perMm)*(ch.x||1)*per*mult; break; }
         case 'pocket': c+=ch.p*pocketH()/100*[...ch.sides].reduce((t,sd)=>t+((sd==='t'||sd==='b')?s.w:s.h),0)/100*mult; break;
       }
-      if(def.id==='eyel'&&ch.pos){ const ep=OPT.eyelDia.c[o.eyelDia||0].ep, st=OPT.eyelStep.c[o.eyelStep??4].step; c+=eyeletCount(s,ch.pos,st)*ep*mult; }
+      if(def.id==='eyel'&&(ch.pos||ch.marks)){ const ep=OPT.eyelDia.c[o.eyelDia||0].ep, st=OPT.eyelStep.c[o.eyelStep??4].step; c+=(ch.marks?Math.max(0,Math.round(+(o.eyelN??OPT.eyelN.def)||0)):eyeletCount(s,ch.pos,st))*ep*mult; }
       if(ch.pm&&def.id==='cut'){ const pm=ch.pm*(o.lamF>0?1.5:1); const L=S.plotLen.mode===0?S.plotLen.len/1000:S.plotLen.mode===1?per*S.plotLen.obj*0.6:per; c+=Math.max(L,0.3)*pm*mult; }
       if(def.id==='holePos') c+=ch.holes*(ch.hp??4)*mult;
     }
@@ -400,9 +405,14 @@ function optionsCost(cat,sizes,mult,mat){
   return {cost,k,lines};
 }
 const volumeD=q=>{ let d=0; for(const t of CFG.volume) if(q>=t.q) d=t.d; return d; };
+// ламінований банер не зварюється і не робиться з кишенями
+function lamBlocked(cat,mat,L){ return S.cat==='banner'&&/ламінован/i.test(mat.n)&&((S.opts.pocket||0)>0||(L&&L.seam>0&&(S.opts.big||0)===0)); }
+// клієнт вибрав конкретну ширину рулону (банер) — друкуємо тільки на ній
+function rollMat(mat){ const W=+S.opts.rollW||0; return W&&mat.rolls&&mat.rolls.includes(W)?{...mat,rolls:[W]}:mat; }
 // ширина друку обмежена для екосольвенту / УФ (CFG.printMax, мм): беремо тільки рулони, що влазять у машину
 function printMat(mat,qk){ const mx=CFG.printMax&&CFG.printMax[qk]; if(!mx||!mat.rolls) return mat; const r=mat.rolls.filter(W=>W*10<=mx+1e-9); return r.length&&r.length<mat.rolls.length?{...mat,rolls:r}:mat; }
-const printLimit=c=>{ const pm=curPwm(), qs=S.f&&S.f.q.size?c.q.filter(q=>S.f.q.has(q)):c.q; return Math.min(...(qs.length?qs:c.q).map(q=>{ const mats=c.mats.filter(x=>!x.na&&x.pr[q]!=null&&x.rolls); return mats.length?Math.max(...mats.map(x=>Math.max(...printMat(x,q).rolls.map(W=>pwOf(c,x,W,pm))))):Infinity; })); };
+// ширина, яку вміщає друк: за вибраними якостями — найвужча; без вибору — найширша можлива
+const printLimit=c=>{ const pm=curPwm(), sel=S.f&&S.f.q.size?c.q.filter(q=>S.f.q.has(q)):[], qs=sel.length?sel:c.q; const lims=qs.map(q=>{ const mats=c.mats.filter(x=>!x.na&&x.pr[q]!=null&&x.rolls); return mats.length?Math.max(...mats.map(x=>{ const m2=rollMat(printMat(x,q)); return Math.max(...m2.rolls.map(W=>fitW(c,m2,W,pm))); })):0; }).filter(Boolean); return lims.length?(sel.length?Math.min(...lims):Math.max(...lims)):Infinity; };
 const isBigItem=()=>{ const c=curCat(); if(c.kind!=='roll'||!c.mats.some(x=>x.rolls)) return false; const lim=printLimit(c); return techSizes(curSizes()).some(s=>Math.min(s.w,s.h)>lim+1e-9); };
 // висота кишені, мм
 const pocketH=()=>{ const v=OPT.pocketH.c[S.opts.pocketH??1]; return v&&v.h?v.h:Math.max(20,+S.opts.pocketHc||120); };
@@ -419,8 +429,9 @@ function techSizes(sizes){
 function price(cat,mat,qk,lamI,term,tirage){
   const sizes=curSizes(); if(!sizes.length) return null;
   const pr=mat.pr[qk]; if(pr==null) return null;
-  mat=printMat(mat,qk); const tz=techSizes(sizes), md={dir:S.opts.split||0,pw:curPwm()};
-  const wp=m=>m.waste??m.cost*(1+CFG.markup); // ціна відходу, грн/м²
+  mat=rollMat(printMat(mat,qk)); if(S.opts.rollW&&!mat.rolls.includes(+S.opts.rollW)) return null;
+  const tz=techSizes(sizes), md={dir:cat.big==='weld'?3:(S.opts.split||0),pw:curPwm()};
+  const wp=m=>(S.cat==='film'&&S.opts.lamF>0&&m.wl!=null)?m.wl:(m.waste??m.cost*(1+CFG.markup)); // ціна відходу, грн/м² (плівка з ламінацією — своя)
   const mult=tirage*S.kits;
   const o=optionsCost(cat,sizes,mult,mat);
   let base, info;
@@ -434,6 +445,7 @@ function price(cat,mat,qk,lamI,term,tirage){
     base=(S.standMode!==1?cons:0)+prn; info={L,cons,prn};
   } else {
     const L=layout(cat,mat,tz,mult,md); if(!L) return null;
+    if(lamBlocked(cat,mat,L)) return null;
     const lam=cat.lam?cat.lam[lamI].p:0;
     const printCost=L.printArea*(pr*o.k+lam);
     const waste=Math.max(0,L.used-L.printArea), wasteCost=waste*wp(mat);
@@ -517,7 +529,7 @@ function applyCatalog(c){
 function loadDB(){
   let db=null;
   try{ const raw=localStorage.getItem(DB_KEY); if(raw) db=JSON.parse(raw,(k,v)=>typeof v==='string'&&RE_DATE.test(v)?new Date(v):v); }catch(e){}
-  if(!db||db.v!==5) return seedDB();
+  if(!db||db.v!==6) return seedDB();
   applyCatalog(db.cat);
   for(const k of ['gen','bon','tickets']) db[k]=db[k]||{};
   db.leads=db.leads||[];
@@ -685,5 +697,5 @@ function seedDB(){
   const bon={10245:[{d:dt(-20,10,0),t:'Вітальні бонуси за реєстрацію',s:50},{d:dt(-12,18,0),t:'Нараховано за замовлення',o:47950,s:69.32},{d:dt(-11,18,0),t:'Нараховано за замовлення',o:47988,s:35.64},
     {d:dt(-3,10,25),t:'Списано при оплаті',o:48152,s:-62.21},{d:dt(-2,18,0),t:'Нараховано за замовлення',o:48101,s:34.39},{d:dt(-1,18,0),t:'Нараховано за замовлення',o:48152,s:57.36}]};
   const tickets={10245:[{id:311,d:dt(-13,11,0),subj:'Відтінок синього на банері',o:47950,st:'Відповідь надано'},{id:298,d:dt(-30,15,0),subj:'Як підготувати макет для висічки?',st:'Закрито'}]};
-  return {v:5,mig1:1,leads:[{id:1,d:dt(-1,15,20),type:'custom',n:'Ірина Савчук',ph:'+380 63 111 22 33',t:'Потрібно 12 табличок на двері з ПВХ 3 мм і банер 6×3 м на фасад з монтажем. Терміни — до кінця місяця.',st:'new'}],orders:ORD,clients:CL,ledger:LEDGER,inv:INV,staff:STAFF,roles:RL,texts:TEXTS,ink:INK,gen:{},bon,tickets};
+  return {v:6,mig1:1,leads:[{id:1,d:dt(-1,15,20),type:'custom',n:'Ірина Савчук',ph:'+380 63 111 22 33',t:'Потрібно 12 табличок на двері з ПВХ 3 мм і банер 6×3 м на фасад з монтажем. Терміни — до кінця місяця.',st:'new'}],orders:ORD,clients:CL,ledger:LEDGER,inv:INV,staff:STAFF,roles:RL,texts:TEXTS,ink:INK,gen:{},bon,tickets};
 }
