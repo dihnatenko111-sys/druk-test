@@ -501,3 +501,13 @@ footer .tel{font-size:22px;color:#fff;font-weight:700}
 .payw-ok{width:56px;height:56px;border-radius:50%;background:var(--green-bg);color:var(--green-fg);display:grid;place-items:center;font-size:28px;margin:0 auto 10px}
 .logo i.img{background-color:transparent!important;background-size:contain;background-repeat:no-repeat;background-position:center;box-shadow:none}
 .logo i.img::before,.logo i.img::after{display:none}
+/* системні списки (вибір тиражу тощо) — у темі сайту, щоб цифри було видно */
+:root{color-scheme:light}
+@media (prefers-color-scheme:dark){ :root:not([data-theme="light"]){color-scheme:dark} }
+:root[data-theme="dark"]{color-scheme:dark}
+select option{background:var(--card);color:var(--ink)}
+.side-br{margin:12px 0 4px;font-size:12.5px}
+.side-br summary{cursor:pointer;color:var(--accent);font-weight:600}
+.side-br table{width:100%;border-collapse:collapse;margin-top:6px}
+.side-br td{padding:4px 0;border-bottom:1px solid var(--line);color:var(--muted)}
+.side-br td:last-child{text-align:right;color:var(--ink);white-space:nowrap;padding-left:8px}

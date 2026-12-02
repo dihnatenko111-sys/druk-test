@@ -61,7 +61,7 @@ const TERMS = {
 // per: piece | perim (за м пог. периметра) | perimCm | area (м²) | pocket | perimTh (залежить від товщини)
 const OPT = {
   bannerTwo:{id:'two',l:'Друк з двох сторін',t:'select',c:[{l:'Ні'},{l:'Книгою на спільні люверси',k:2}]},
-  bannerCut:{id:'cut',l:'Порізка в розмір',t:'select',def:1,c:[{l:'Ні'},{l:'Так',p:8,per:'perim'}]},
+  bannerCut:{id:'cut',l:'Порізка в розмір',t:'select',def:0,c:[{l:'Ні'},{l:'Так',p:8,per:'perim'}]},
   eyel:{id:'eyel',l:'Люверсовка',t:'select',c:[
     {l:'Ні'},{l:'По периметру',pos:'trbl'},{l:'По міткам в макеті',marks:1},{l:'По кутам',pos:'c4'},
     {l:'По кутам та середині',pos:'c8'},{l:'Тільки зверху',pos:'t'},{l:'Тільки знизу',pos:'b'},
@@ -109,7 +109,7 @@ const OPT = {
 /* ---------- категорії ---------- */
 const PVH_COST={1:90,2:150,3:220,4:280,5:340,6:420,8:540,10:650};
 const CATS = {
-  posters:{n:'Плакати й формати',d:'Плакати А0–А3, сітілайти, бігборди, скроли — ціна за штуку',kind:'roll',ico:'paper',terms:'std',big:'parts',fixed:1,
+  posters:{n:'Папір і плакати',d:'Плакати А0–А3, сітілайти, бігборди, скроли — ціна за штуку; свій розмір — за м²',kind:'roll',ico:'paper',terms:'std',big:'parts',fixed:1,vseam:1,
     std:[[841,1189,'А0'],[594,841,'А1'],[420,594,'А2'],[297,420,'А3'],[1200,1800,'Сітілайт'],[6000,3000,'Бігборд'],[3140,2320,'Скрол']],
     q:['sol','eco'],
     mats:[
@@ -120,7 +120,7 @@ const CATS = {
       {n:'Поліман',t:'Поліман',rolls:[126,315],waste:120,cost:120,pr:{sol:210},fx:{'1200x1800':{sol:500},'3140x2320':{sol:1350}}},
     ],
     opts:['paperCut']},
-  banner:{n:'Банер',d:'Банерні вивіски, розтяжки, тенти, брандмауери…',kind:'roll',ico:'banner',terms:'std',big:'weld',
+  banner:{vseam:1,n:'Банер',d:'Банерні вивіски, розтяжки, тенти, брандмауери…',kind:'roll',ico:'banner',terms:'std',big:'weld',
     std:[[800,1800,'Х-баннер'],[800,2000,'Roll-up'],[1000,2000],[1200,1800,'Сіті формат'],[1500,2500],[2300,2600,'Pop-up'],[3000,2000,'Press wall'],[6000,3000,'Бігборд']],
     q:['sol','eco','uv'],
     mats:[
@@ -144,7 +144,7 @@ const CATS = {
       {n:'Плівка кольорова для висічки (Orajet 641)',t:'Плівка Orajet 641 кольорова для висічки',rolls:[100],waste:300,cost:300,pr:{sol:400,eco:400}},
     ],
     opts:['lamF','filmCut','plotLen','pick','mount','nakat']},
-  paper:{n:'Папір',d:'Афіші, плакати, постери довільного розміру — ціна за м²',kind:'roll',ico:'paper',terms:'std',big:'parts',
+  paper:{hidden:1,n:'Папір',d:'Афіші, плакати, постери довільного розміру — ціна за м²',kind:'roll',ico:'paper',terms:'std',big:'parts',
     std:[[210,297,'А4'],[297,420,'А3'],[420,594,'А2'],[594,841,'А1'],[841,1189,'А0'],[1200,1800,'Сіті формат'],[6000,3000,'Бігборд']],
     q:['sol','eco'],
     mats:[
@@ -259,7 +259,7 @@ const VIDS = {
    СТАН
    ===================================================================== */
 const S = {
-  cat:null, vid:0, unit:'mm', std:0, sizes:[], kits:1, opts:{}, plotLen:{mode:0,len:50,obj:1}, standMode:0,
+  cat:null, vid:0, unit:'mm', std:0, sizes:[], kits:1, opts:{}, plotLen:{mode:0,shape:'rect',len:0.5}, standMode:0,
   f:{mats:new Set(), q:new Set(), lam:new Set(), terms:new Set()}, termsOn:false,
   tir:[1,2,5,10,30,50], delivery:false, perUnit:false, picked:null,
 };
@@ -321,7 +321,7 @@ function layout(cat, mat, sizes, mult, mode={}){
   const m=marginFor(cat,mat), nest=mode.nest??CFG.nest, nm=!!mode.nm&&nest;
   const add=cat.lenAdd??CFG.lenAdd??0;
   const dir=mode.dir||0, pwm=mode.pw||'p';
-  const key=[mat.n,(mat.rolls||mat.sheet).join('/'),JSON.stringify(mat.pw||''),pwm,dir,CFG.overlap,m,CFG.leftoverMin,nest,nm,add,mult,sizes.map(s=>s.w+'x'+s.h).join(',')].join('|');
+  const key=[mode.noAlt?'alt':'',mat.n,(mat.rolls||mat.sheet).join('/'),JSON.stringify(mat.pw||''),pwm,dir,CFG.overlap,m,CFG.leftoverMin,nest,nm,add,mult,sizes.map(s=>s.w+'x'+s.h).join(',')].join('|');
   if(LCACHE.has(key)) return LCACHE.get(key);
   const sp=splitItems(sizes,cat,mat,m,dir,pwm);
   if(sp.some(s=>s.err)) return null;
@@ -337,6 +337,8 @@ function layout(cat, mat, sizes, mult, mode={}){
         const n=mult*sz.parts; for(let i=0;i<n&&rects.length<300;i++) rects.push({x:0,y:L+i*(o[1]+add),w:W,h:o[1]+add,ia:o[0],ib:o[1]});
         L+=n*(o[1]+add); }
       if(!ok) continue; const used=W*L/1e4; if(!best||used<best.used-1e-9) best={kind:'roll',W,L,used,rects}; }
+    // кілька виробів: якщо вміщаються поруч по ширині рулону — кладемо стик у стик, коли так менше матеріалу
+    if(nTotal>1&&!mode.noAlt){ const alt=layout(cat,mat,sizes,mult,{...mode,nest:true,nm:true,noAlt:true}); if(alt&&(!best||alt.used<best.used-1e-9)) best={...alt,side:1}; }
   } else if(mat.rolls){
     for(const W0 of mat.rolls){
       const P=pwOf(cat,mat,W0,pwm), W=nm?P:P+2*m; let L=null, rects=null;
@@ -345,7 +347,7 @@ function layout(cat, mat, sizes, mult, mode={}){
         if(L==null) continue;
       } else { if(nTotal>2500) return null; const flat=items.flatMap(it=>Array(it.n).fill(it));
         for(const pol of POLS){ const r=packStrip(flat,W,pol); if(r&&(L==null||r.L<L)){L=r.L;rects=r.rects;} } if(L==null) continue; }
-      if(nm) L+=2*m; const used=W0*L/1e4; if(!best||used<best.used-1e-9) best={kind:'roll',W:W0,L,used,rects,off:nm?(W0-P)/2:0};
+      if(nm&&!mode.noAlt) L+=2*m; const used=W0*L/1e4; if(!best||used<best.used-1e-9) best={kind:'roll',W:W0,L,used,rects,off:nm?(W0-P)/2:0};
     }
   } else {
     const [a,b]=mat.sheet;
@@ -365,7 +367,7 @@ function layout(cat, mat, sizes, mult, mode={}){
     }
   }
   if(!best) return null;
-  const res={...best,printArea,seam,m:nm?0:m,nm};
+  const res={printArea,seam,m:nm?0:m,nm,...best};
   LCACHE.set(key,res); if(LCACHE.size>5000) LCACHE.clear();
   return res;
 }
@@ -396,7 +398,7 @@ function optionsCost(cat,sizes,mult,mat){
         case 'pocket': c+=ch.p*pocketH()/100*[...ch.sides].reduce((t,sd)=>t+((sd==='t'||sd==='b')?s.w:s.h),0)/100*mult; break;
       }
       if(def.id==='eyel'&&(ch.pos||ch.marks)){ const ep=OPT.eyelDia.c[o.eyelDia||0].ep, st=OPT.eyelStep.c[o.eyelStep??4].step; c+=(ch.marks?Math.max(0,Math.round(+(o.eyelN??OPT.eyelN.def)||0)):eyeletCount(s,ch.pos,st))*ep*mult; }
-      if(ch.pm&&def.id==='cut'){ const pm=ch.pm*(o.lamF>0?1.5:1); const L=S.plotLen.mode===0?S.plotLen.len/1000:S.plotLen.mode===1?per*S.plotLen.obj*0.6:per; c+=Math.max(L,0.3)*pm*mult; }
+      if(ch.pm&&def.id==='cut'){ const pm=ch.pm*(o.lamF>0?1.5:1); const L=S.plotLen.mode===1?(+S.plotLen.len||0):cutLen(s,S.plotLen.mode===0?S.plotLen.shape:'rect'); c+=Math.max(L,0.3)*pm*mult; }
       if(def.id==='holePos') c+=ch.holes*(ch.hp??4)*mult;
     }
     if(ch.min&&c>0&&c<ch.min) c=ch.min;
@@ -404,6 +406,11 @@ function optionsCost(cat,sizes,mult,mat){
   }
   return {cost,k,lines};
 }
+// довжина різу одного виробу, м пог.: прямокутник, коло, овал, складна форма (+40% до периметра)
+function cutLen(s,shape){ const a=s.w/2,b=s.h/2;
+  if(shape==='circle') return Math.PI*Math.min(s.w,s.h)/100;
+  if(shape==='oval') return Math.PI*(3*(a+b)-Math.sqrt((3*a+b)*(a+3*b)))/100;
+  const p=2*(s.w+s.h)/100; return shape==='complex'?p*1.4:p; }
 const volumeD=q=>{ let d=0; for(const t of CFG.volume) if(q>=t.q) d=t.d; return d; };
 // ламінований банер не зварюється і не робиться з кишенями
 function lamBlocked(cat,mat,L){ return S.cat==='banner'&&/ламінован/i.test(mat.n)&&((S.opts.pocket||0)>0||(L&&L.seam>0&&(S.opts.big||0)===0)); }
@@ -430,7 +437,7 @@ function price(cat,mat,qk,lamI,term,tirage){
   const sizes=curSizes(); if(!sizes.length) return null;
   const pr=mat.pr[qk]; if(pr==null) return null;
   mat=rollMat(printMat(mat,qk)); if(S.opts.rollW&&!mat.rolls.includes(+S.opts.rollW)) return null;
-  const tz=techSizes(sizes), md={dir:cat.big==='weld'?3:(S.opts.split||0),pw:curPwm()};
+  const tz=techSizes(sizes), md={dir:cat.vseam?3:(S.opts.split||0),pw:curPwm()};
   const wp=m=>(S.cat==='film'&&S.opts.lamF>0&&m.wl!=null)?m.wl:(m.waste??m.cost*(1+CFG.markup)); // ціна відходу, грн/м² (плівка з ламінацією — своя)
   const mult=tirage*S.kits;
   const o=optionsCost(cat,sizes,mult,mat);
@@ -529,7 +536,7 @@ function applyCatalog(c){
 function loadDB(){
   let db=null;
   try{ const raw=localStorage.getItem(DB_KEY); if(raw) db=JSON.parse(raw,(k,v)=>typeof v==='string'&&RE_DATE.test(v)?new Date(v):v); }catch(e){}
-  if(!db||db.v!==6) return seedDB();
+  if(!db||db.v!==7) return seedDB();
   applyCatalog(db.cat);
   for(const k of ['gen','bon','tickets']) db[k]=db[k]||{};
   db.leads=db.leads||[];
@@ -697,5 +704,5 @@ function seedDB(){
   const bon={10245:[{d:dt(-20,10,0),t:'Вітальні бонуси за реєстрацію',s:50},{d:dt(-12,18,0),t:'Нараховано за замовлення',o:47950,s:69.32},{d:dt(-11,18,0),t:'Нараховано за замовлення',o:47988,s:35.64},
     {d:dt(-3,10,25),t:'Списано при оплаті',o:48152,s:-62.21},{d:dt(-2,18,0),t:'Нараховано за замовлення',o:48101,s:34.39},{d:dt(-1,18,0),t:'Нараховано за замовлення',o:48152,s:57.36}]};
   const tickets={10245:[{id:311,d:dt(-13,11,0),subj:'Відтінок синього на банері',o:47950,st:'Відповідь надано'},{id:298,d:dt(-30,15,0),subj:'Як підготувати макет для висічки?',st:'Закрито'}]};
-  return {v:6,mig1:1,leads:[{id:1,d:dt(-1,15,20),type:'custom',n:'Ірина Савчук',ph:'+380 63 111 22 33',t:'Потрібно 12 табличок на двері з ПВХ 3 мм і банер 6×3 м на фасад з монтажем. Терміни — до кінця місяця.',st:'new'}],orders:ORD,clients:CL,ledger:LEDGER,inv:INV,staff:STAFF,roles:RL,texts:TEXTS,ink:INK,gen:{},bon,tickets};
+  return {v:7,mig1:1,leads:[{id:1,d:dt(-1,15,20),type:'custom',n:'Ірина Савчук',ph:'+380 63 111 22 33',t:'Потрібно 12 табличок на двері з ПВХ 3 мм і банер 6×3 м на фасад з монтажем. Терміни — до кінця місяця.',st:'new'}],orders:ORD,clients:CL,ledger:LEDGER,inv:INV,staff:STAFF,roles:RL,texts:TEXTS,ink:INK,gen:{},bon,tickets};
 }
