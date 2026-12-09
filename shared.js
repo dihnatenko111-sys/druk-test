@@ -117,7 +117,7 @@ const CATS = {
         fx:{'841x1189':{sol:78,eco:120},'594x841':{sol:40,eco:60},'420x594':{sol:20,eco:30},'297x420':{sol:10,eco:15},'1200x1800':{sol:200,eco:250}}},
       {n:'Папір Blueback',t:'Папір Blueback, задня сторона синя',rolls:[126,156],waste:20,cost:20,pr:{sol:45},
         fx:{'841x1189':{sol:48},'594x841':{sol:24},'420x594':{sol:12},'297x420':{sol:6},'1200x1800':{sol:110},'6000x3000':{sol:600}}},
-      {n:'Поліман',t:'Поліман',rolls:[126,315],waste:120,cost:120,pr:{sol:210},fx:{'1200x1800':{sol:500},'3140x2320':{sol:1350}}},
+      {n:'Поліман',t:'Поліман',rolls:[126,315],waste:120,cost:120,pr:{sol:210,eco:245},fx:{'1200x1800':{sol:500},'3140x2320':{sol:1350}}},
     ],
     opts:['paperCut']},
   banner:{vseam:1,n:'Банер',d:'Банерні вивіски, розтяжки, тенти, брандмауери…',kind:'roll',ico:'banner',terms:'std',big:'weld',
@@ -139,8 +139,8 @@ const CATS = {
       {wl:200,n:'Плівка біла мат/глянець (Orajet 3640)',t:'Плівка біла матова / глянцева, Orajet 3640',rolls:[105,126,137,160],waste:100,cost:100,pr:{sol:180,eco:200,uv:360}},
       {wl:200,n:'Плівка прозора мат/глянець (Orajet 3640)',t:'Плівка прозора матова / глянцева, Orajet 3640',rolls:[105,126,137,160],waste:100,cost:100,pr:{sol:180,eco:200,uv:360,uvw:500,uvwc:650}},
       {wl:220,n:'Плівка Блекаут (Orajet 3641)',t:'Плівка Блекаут біла глянець, сірий клей, Orajet 3641',rolls:[105,126,137,160],waste:115,cost:115,pr:{sol:200,eco:220}},
-      {n:'Автоплівка (литий вініл)',t:'Автоплівка литого типу для обклеювання авто, кривих поверхонь',rolls:[137,152],waste:250,cost:250,pr:{sol:380,eco:420}},
-      {n:'Плівка перфорована (One Way Vision)',t:'Плівка перфорована One Way Vision',rolls:[106,127,152],waste:140,cost:140,pr:{sol:210,eco:230}},
+      {lamP:250,lamN:'автомобільною (литою) плівкою',n:'Автоплівка (литий вініл)',t:'Автоплівка литого типу для обклеювання авто, кривих поверхонь',rolls:[137,152],waste:250,cost:250,pr:{sol:380,eco:420}},
+      {noLam:1,noPlot:1,n:'Плівка перфорована (One Way Vision)',t:'Плівка перфорована One Way Vision — без ламінації й плотерної порізки',rolls:[106,127,152],waste:140,cost:140,pr:{sol:210,eco:230}},
       {n:'Плівка кольорова для висічки (Orajet 641)',t:'Плівка Orajet 641 кольорова для висічки',rolls:[100],waste:300,cost:300,pr:{sol:400,eco:400}},
     ],
     opts:['lamF','filmCut','plotLen','pick','mount','nakat']},
@@ -183,8 +183,9 @@ const CATS = {
   canvas:{n:'Холст',d:'Полотна, картини, модулі…',kind:'roll',ico:'canvas',terms:'std',big:'parts',
     vids:[{n:'Друк з натяжкою на раму',ico:'frame'},{n:'Тільки друк на холсті',ico:'roll'}],
     std:[[300,200],[300,300],[400,300],[600,400],[700,500],[900,600],[1100,800],[1000,1000]],
-    q:['eco','eco2'],
-    mats:[{n:'Холст напівсинтетика',t:'Холст напівсинтетичний',rolls:[61,107,127],waste:0,cost:0,pr:{eco:350,eco2:450}}],
+    q:['eco2'],
+    mats:[{n:'Холст напівсинтетичний 280 г/м²',t:'Холст напівсинтетичний, щільність 280 г/м² (уточнюється)',rolls:[107],waste:0,cost:0,pr:{eco2:350}},
+      {n:'Холст напівсинтетичний 380 г/м²',t:'Холст напівсинтетичний, щільність 380 г/м² (уточнюється)',rolls:[107],waste:0,cost:0,pr:{eco2:450}}],
     opts:['frame','stretch','wrap','canvasCut']},
   stands:{hidden:1,n:'Мобільні стенди',d:'X-banner, L-banner, Roll-up, Press-wall…',kind:'stand',ico:'stand',terms:'short',
     vids:[
@@ -210,7 +211,7 @@ for(const id in CATS) for(const m of CATS[id].mats||[]){ const k=pwKey(m); if(!k
 // ширина задруківки рулону W: з таблиці матеріалу або рулон мінус поле з обох боків; mode: p — звичайна, h — з підворотами, l — з ламінацією
 function pwOf(cat,mat,W,mode){ const r=mat.pw&&mat.pw[W]; if(r){ if(mode==='h'&&r[1]!=null) return r[1]; if(mode==='l'&&r[2]!=null) return r[2]; if(r[0]!=null) return r[0]; } return W-2*marginFor(cat,mat); }
 // яку ширину виробу вміщає рулон: банер без підворотів на найширшому (або вибраному) рулоні — до повної ширини рулону
-function fitW(cat,mat,W,mode){ const p=pwOf(cat,mat,W,mode); return cat.big==='weld'&&mode==='p'&&mat.rolls&&W===Math.max(...mat.rolls)?Math.max(p,W):p; }
+function fitW(cat,mat,W,mode){ return pwOf(cat,mat,W,mode); }
 // який режим ширини обрав клієнт
 const curPwm=()=>{ const o=S.opts||{}; if(S.cat==='banner'&&((o.eyel>0&&(o.eyelType||0)===0)||o.hem>0)) return 'h'; if(S.cat==='canvas'&&S.vid===0) return 'h'; if(S.cat==='film'&&o.lamF>0) return 'l'; return 'p'; };
 const ORDER=['posters','banner','film','paper','canvas','custom','pvh','foam','comp','acril','stands'];
@@ -338,7 +339,8 @@ function layout(cat, mat, sizes, mult, mode={}){
         L+=n*(o[1]+add); }
       if(!ok) continue; const used=W*L/1e4; if(!best||used<best.used-1e-9) best={kind:'roll',W,L,used,rects}; }
     // кілька виробів: якщо вміщаються поруч по ширині рулону — кладемо стик у стик, коли так менше матеріалу
-    if(nTotal>1&&!mode.noAlt){ const alt=layout(cat,mat,sizes,mult,{...mode,nest:true,nm:true,noAlt:true}); if(alt&&(!best||alt.used<best.used-1e-9)) best={...alt,side:1}; }
+    if(nTotal>1&&!mode.noAlt){ const alt=layout(cat,mat,sizes,mult,{...mode,nest:true,nm:true,noAlt:true}); const twoInRow=alt&&(alt.rects.grid?alt.rects.grid.ac>=2:new Set(alt.rects.map(r=>Math.round(r.y*10))).size<alt.rects.length);
+      if(twoInRow&&(!best||alt.used<best.used-1e-9)) best={...alt,side:1}; }
   } else if(mat.rolls){
     for(const W0 of mat.rolls){
       const P=pwOf(cat,mat,W0,pwm), W=nm?P:P+2*m; let L=null, rects=null;
@@ -391,7 +393,7 @@ function optionsCost(cat,sizes,mult,mat){
       const area=s.w*s.h/1e4, per=2*(s.w+s.h)/100;
       switch(ch.per){
         case 'piece': c+=ch.p*mult; break;
-        case 'area': c+=ch.p*area*mult; break;
+        case 'area': c+=(def.id==='lamF'&&mat&&mat.lamP?mat.lamP:ch.p)*area*mult; break;
         case 'perim': c+=ch.p*per*mult; break;
         case 'perimCm': c+=ch.p*per*100*mult; break;
         case 'perimTh': { const pc=CFG.pvhCut||{base:1.98,perMm:0.66}; c+=(pc.base+((mat.th||1)-1)*pc.perMm)*(ch.x||1)*per*mult; break; }
@@ -453,6 +455,8 @@ function price(cat,mat,qk,lamI,term,tirage){
   } else {
     const L=layout(cat,mat,tz,mult,md); if(!L) return null;
     if(lamBlocked(cat,mat,L)) return null;
+    if(cat.big==='weld'&&CFG.printMax&&CFG.printMax[qk]&&L.seam>0) return null; // зі швами банер друкуємо тільки сольвентом
+    if(cat===CATS.film&&((mat.noLam&&S.opts.lamF>0)||(mat.noPlot&&S.opts.cut>=2))) return null;
     const lam=cat.lam?cat.lam[lamI].p:0;
     const printCost=L.printArea*(pr*o.k+lam);
     const waste=Math.max(0,L.used-L.printArea), wasteCost=waste*wp(mat);
@@ -536,7 +540,7 @@ function applyCatalog(c){
 function loadDB(){
   let db=null;
   try{ const raw=localStorage.getItem(DB_KEY); if(raw) db=JSON.parse(raw,(k,v)=>typeof v==='string'&&RE_DATE.test(v)?new Date(v):v); }catch(e){}
-  if(!db||db.v!==7) return seedDB();
+  if(!db||db.v!==8) return seedDB();
   applyCatalog(db.cat);
   for(const k of ['gen','bon','tickets']) db[k]=db[k]||{};
   db.leads=db.leads||[];
@@ -704,5 +708,5 @@ function seedDB(){
   const bon={10245:[{d:dt(-20,10,0),t:'Вітальні бонуси за реєстрацію',s:50},{d:dt(-12,18,0),t:'Нараховано за замовлення',o:47950,s:69.32},{d:dt(-11,18,0),t:'Нараховано за замовлення',o:47988,s:35.64},
     {d:dt(-3,10,25),t:'Списано при оплаті',o:48152,s:-62.21},{d:dt(-2,18,0),t:'Нараховано за замовлення',o:48101,s:34.39},{d:dt(-1,18,0),t:'Нараховано за замовлення',o:48152,s:57.36}]};
   const tickets={10245:[{id:311,d:dt(-13,11,0),subj:'Відтінок синього на банері',o:47950,st:'Відповідь надано'},{id:298,d:dt(-30,15,0),subj:'Як підготувати макет для висічки?',st:'Закрито'}]};
-  return {v:7,mig1:1,leads:[{id:1,d:dt(-1,15,20),type:'custom',n:'Ірина Савчук',ph:'+380 63 111 22 33',t:'Потрібно 12 табличок на двері з ПВХ 3 мм і банер 6×3 м на фасад з монтажем. Терміни — до кінця місяця.',st:'new'}],orders:ORD,clients:CL,ledger:LEDGER,inv:INV,staff:STAFF,roles:RL,texts:TEXTS,ink:INK,gen:{},bon,tickets};
+  return {v:8,mig1:1,leads:[{id:1,d:dt(-1,15,20),type:'custom',n:'Ірина Савчук',ph:'+380 63 111 22 33',t:'Потрібно 12 табличок на двері з ПВХ 3 мм і банер 6×3 м на фасад з монтажем. Терміни — до кінця місяця.',st:'new'}],orders:ORD,clients:CL,ledger:LEDGER,inv:INV,staff:STAFF,roles:RL,texts:TEXTS,ink:INK,gen:{},bon,tickets};
 }

@@ -6,7 +6,7 @@
 <title>Широкоформатний друк</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="app.css?v=20">
+<link rel="stylesheet" href="app.css?v=21">
 </head>
 <body>
 
@@ -32,11 +32,11 @@
 
 <script>
 // нова версія сайту: браузер міг узяти сторінку з кешу — перевіряємо номер збірки й перезавантажуємо
-(function(){ var B='20'; if(B.indexOf('__')===0) return; fetch('version.txt?t='+Date.now(),{cache:'no-store'}).then(function(r){ return r.ok?r.text():''; }).then(function(v){ v=(v||'').trim(); var u=new URL(location.href);
+(function(){ var B='21'; if(B.indexOf('__')===0) return; fetch('version.txt?t='+Date.now(),{cache:'no-store'}).then(function(r){ return r.ok?r.text():''; }).then(function(v){ v=(v||'').trim(); var u=new URL(location.href);
   if(v&&v!==B&&u.searchParams.get('b')!==v){ u.searchParams.set('b',v); location.replace(u.toString()); } }).catch(function(){}); })();
 </script>
-<script src="shared.js?v=20"></script>
-<script src="viewer.js?v=20"></script>
+<script src="shared.js?v=21"></script>
+<script src="viewer.js?v=21"></script>
 <script>
 /* =====================================================================
    РЕНДЕР
@@ -104,11 +104,14 @@ function sideKey(){
   return `${grp.mi}|${grp.qk}|${grp.li??0}|${t.id}|${Math.max(1,+(S.sideTir||(k&&k[4])||1)||1)}`;
 }
 // з чого складається ціна (клієнт бачить друк, відхід, шви й опції; розкладку — ні)
+// відхід формулою: рулон × довжина − площа виробу (довжина = виріб + запас 0,08 м на кожен, або ряди поруч)
+function wasteTxt(L,w){ const n=v=>(+v.toFixed(3)).toLocaleString('uk-UA');
+  return `Відхід ${n(w)} м² <small style="display:block">рулон ${n(L.W/100)} м × довжина ${n(L.L/100)} м − друк ${n(L.printArea)} м²</small>`; }
 function sideBreak(p,m,qk){
   const i=p.info||{}, rows=[];
   if(i.fixed) rows.push(['Формат за прайсом',i.printCost]);
-  else if(i.L){ rows.push([`Друк ${fmt1(i.L.printArea)} м² × ${fmt(m.pr[qk])}`,i.printCost]); if(i.wasteCost>0.005) rows.push([`Відхід матеріалу ${i.waste<0.1?(+i.waste.toFixed(3)).toLocaleString('uk-UA'):fmt1(i.waste)} м²`,i.wasteCost]); if(i.seamCost>0.005) rows.push([`Пропайка швів ${fmt1(i.L.seam/100)} м × ${fmt(CFG.seam??80)}`,i.seamCost]); }
-  for(const [n,c] of p.o.lines) rows.push([n,c]);
+  else if(i.L){ rows.push([`Друк ${fmt1(i.L.printArea)} м² × ${fmt(m.pr[qk])}`,i.printCost]); if(i.wasteCost>0.005) rows.push([wasteTxt(i.L,i.waste),i.wasteCost]); if(i.seamCost>0.005) rows.push([`Пропайка швів ${fmt1(i.L.seam/100)} м × ${fmt(CFG.seam??80)}`,i.seamCost]); }
+  for(const [n,c] of p.o.lines) rows.push([n.startsWith('Ламінація')&&m.lamN?`Ламінація ${m.lamN}`:n,c]);
   if(p.afterTerm-p.base>0.005) rows.push(['Терміновість',p.afterTerm-p.base]);
   const disc=p.afterTerm-p.total; if(disc>0.005) rows.push(['Знижка'+(p.cc&&p.cc.k<1?` (${esc(p.cc.n)})`:''),-disc]);
   return rows.length?`<details class="side-br"><summary>З чого складається ціна</summary><table>${rows.map(([n,v])=>`<tr><td>${n}</td><td>${v<0?'−':''}${fmt(Math.abs(v))}</td></tr>`).join('')}</table></details>`:'';
@@ -251,12 +254,14 @@ function renderOpts(){
 function renderFilter(){
   const c=curCat(), f=S.f;
   const selMats=[...f.mats].map(i=>c.mats[i]);
-  const qAvail=k=>(selMats.length?selMats:c.mats.filter(m=>!m.na)).some(m=>m.pr[k]!=null);
+  const ecoNo=k=>c.big==='weld'&&CFG.printMax&&CFG.printMax[k]&&isBigItem();
+  const qAvail=k=>!ecoNo(k)&&(selMats.length?selMats:c.mats.filter(m=>!m.na)).some(m=>m.pr[k]!=null);
   const lamNo=m=>S.cat==='banner'&&/ламінован/i.test(m.n)&&((S.opts.pocket||0)>0||(isBigItem()&&(S.opts.big||0)===0));
-  const mAvail=m=>!m.na&&!lamNo(m)&&(!f.q.size||[...f.q].some(k=>m.pr[k]!=null));
+  const filmNo=m=>S.cat==='film'&&((m.noLam&&S.opts.lamF>0)||(m.noPlot&&S.opts.cut>=2));
+  const mAvail=m=>!m.na&&!lamNo(m)&&!filmNo(m)&&(!f.q.size||[...f.q].some(k=>m.pr[k]!=null));
   const qLab=(c.qLabel||'Якість друку');
   let h=`<div class="card-h"><h2>Фільтр (вибір, порівняння)</h2><button class="ghost" id="fReset">Скинути</button></div>`;
-  if(c.mats.length>1) h+=`<div class="frow"><div class="fname ${f.mats.size&&f.mats.size===c.mats.filter(m=>!m.na).length?'on':''}" data-all="mats">${f.mats.size?'Обрати всі<br>матеріали':'Матеріал'}</div><div class="fbtns">${c.mats.map((m,i)=>`<button class="fb ${f.mats.has(i)?'on':''} ${mAvail(m)?'':'dis'}" data-f="mats" data-v="${i}" data-tip="${esc(m.t)}${m.na?'\nНемає в наявності':''}${lamNo(m)?'\nЛамінований банер не зварюється: недоступний з кишенями та швами':''}">${m.n}${m.na?'<span class="na">немає в наявності</span>':lamNo(m)?'<span class="na">не для швів і кишень</span>':''}</button>`).join('')}</div></div>`;
+  if(c.mats.length>1) h+=`<div class="frow"><div class="fname ${f.mats.size&&f.mats.size===c.mats.filter(m=>!m.na).length?'on':''}" data-all="mats">${f.mats.size?'Обрати всі<br>матеріали':'Матеріал'}</div><div class="fbtns">${c.mats.map((m,i)=>`<button class="fb ${f.mats.has(i)?'on':''} ${mAvail(m)?'':'dis'}" data-f="mats" data-v="${i}" data-tip="${esc(m.t)}${m.na?'\nНемає в наявності':''}${lamNo(m)?'\nЛамінований банер не зварюється: недоступний з кишенями та швами':''}">${m.n}${m.na?'<span class="na">немає в наявності</span>':lamNo(m)?'<span class="na">не для швів і кишень</span>':filmNo(m)?'<span class="na">без ламінації й плотера</span>':''}</button>`).join('')}</div></div>`;
   if(c.lam) h+=`<div class="frow"><div class="fname" data-all="lam">Ламінація</div><div class="fbtns">${c.lam.map((l,i)=>`<button class="fb ${f.lam.has(i)?'on':''}" data-f="lam" data-v="${i}" data-tip="${esc(l.t)}">${l.n}</button>`).join('')}</div></div>`;
   h+=`<div class="frow"><div class="fname" data-all="q">${f.q.size?'Обрати всі<br>типи друку':qLab}</div><div class="fbtns">${c.q.map(k=>`<button class="fb ${f.q.has(k)?'on':''} ${qAvail(k)?'':'dis'}" data-f="q" data-v="${k}" data-tip="${esc(Q[k].t)}">${Q[k].n}</button>`).join('')}</div></div>`;
   if(S.termsOn) h+=`<div class="frow"><div class="fname ${f.terms.size?'':'on'}" data-all="terms">Термін друку</div><div class="fbtns">${TERMS[c.terms].map(t=>`<button class="fb ${f.terms.has(t.id)?'on':''}" data-f="terms" data-v="${t.id}" data-tip="${'Друк за '+(t.s||t.n)}">${t.n}${t.s?`<small>${t.s}</small>`:''}</button>`).join('')}</div></div>`;
@@ -287,7 +292,7 @@ function renderPrice(){
       <label class="tgl"><input type="checkbox" id="tPer" ${S.perUnit?'checked':''}><i></i>за екземпляр</label>
       <button class="xls" id="xls" title="Завантажити налаштований прайс Excel">XLS</button></div>
       <div style="text-align:right;margin-top:4px;font-weight:500">${S.perUnit?'За екземпляр':'За наклад'}</div></th></tr>
-    <tr>${S.tir.map((t,i)=>`<th><select class="tir" data-ti="${i}">${[...new Set([...CFG.tirageList,t])].sort((a,b)=>a-b).map(v=>`<option ${v===t?'selected':''}>${v}</option>`).join('')}</select></th>`).join('')}</tr></thead><tbody>`;
+    <tr>${S.tir.map((t,i)=>`<th style="width:${(53/S.tir.length).toFixed(2)}%"><select class="tir" data-ti="${i}">${[...new Set([...CFG.tirageList,t])].sort((a,b)=>a-b).map(v=>`<option ${v===t?'selected':''}>${v}</option>`).join('')}</select></th>`).join('')}</tr></thead><tbody>`;
   const cols=3+S.tir.length;
   if(!groups) h+=`<tr><td colspan="${cols}" class="empty">${S.f.mats.size?'Для формування прайс-листа оберіть '+qLab:'Щоб сформувати прайс оберіть матеріал, '+qLab}</td></tr>`;
   else if(!groups.length) h+=`<tr><td colspan="${cols}" class="empty">Немає доступних комбінацій матеріалу та друку</td></tr>`;
