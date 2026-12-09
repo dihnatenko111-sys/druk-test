@@ -6,7 +6,7 @@
 <title>Широкоформатний друк</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="app.css?v=21">
+<link rel="stylesheet" href="app.css?v=22">
 </head>
 <body>
 
@@ -32,11 +32,11 @@
 
 <script>
 // нова версія сайту: браузер міг узяти сторінку з кешу — перевіряємо номер збірки й перезавантажуємо
-(function(){ var B='21'; if(B.indexOf('__')===0) return; fetch('version.txt?t='+Date.now(),{cache:'no-store'}).then(function(r){ return r.ok?r.text():''; }).then(function(v){ v=(v||'').trim(); var u=new URL(location.href);
+(function(){ var B='22'; if(B.indexOf('__')===0) return; fetch('version.txt?t='+Date.now(),{cache:'no-store'}).then(function(r){ return r.ok?r.text():''; }).then(function(v){ v=(v||'').trim(); var u=new URL(location.href);
   if(v&&v!==B&&u.searchParams.get('b')!==v){ u.searchParams.set('b',v); location.replace(u.toString()); } }).catch(function(){}); })();
 </script>
-<script src="shared.js?v=21"></script>
-<script src="viewer.js?v=21"></script>
+<script src="shared.js?v=22"></script>
+<script src="viewer.js?v=22"></script>
 <script>
 /* =====================================================================
    РЕНДЕР
@@ -215,7 +215,7 @@ function optHint(def,ch){
     case 'perim': return `+ ${fmt(ch.p*per)} грн/шт${minT}`;
     case 'perimCm': return `+ ${fmt1(ch.p)} x ${fmt1(per*100)} = ${fmt(ch.p*per*100)} грн`;
     case 'perimTh': return `+ ${fmt(1.98*(ch.x||1))} - ${fmt(7.92*(ch.x||1))} грн/шт, залежить від товщини матеріалу${minT}`;
-    case 'area': return `+ ${fmt(ch.p*s.w*s.h/1e4)} грн/шт`;
+    case 'area': { const sm=[...S.f.mats].map(i=>curCat().mats[i]).filter(Boolean), pp=def.id==='lamF'&&sm.length===1&&sm[0].lamP?sm[0].lamP:ch.p; return `+ ${fmt(pp*s.w*s.h/1e4)} грн/шт`; }
     case 'pocket': return `+ ${fmt(ch.p*[...ch.sides].reduce((t,sd)=>t+((sd==='t'||sd==='b')?s.w:s.h),0)/100)} грн/шт`;
   } return '';
 }
