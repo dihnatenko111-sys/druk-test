@@ -551,16 +551,41 @@ function loadDB(){
 function saveDB(db,withCatalog){
   if(withCatalog||!db.cat) db.cat=collectCatalog();
   try{ localStorage.setItem(DB_KEY,JSON.stringify(db)); }catch(e){}
+  if(SRV.on) srvPush();
 }
+/* ---------- робота через сервер (якщо сайт відкрито з сервера друкарні) ----------
+   База — одна на всіх: сторінка тримає копію в браузері й синхронізує її з сервером.
+   Без сервера (тестове посилання) усе працює як раніше — тільки в цьому браузері. */
+const SRV={on:false,v:0,t:null,busy:false,again:false,last:''};
+function srvRefresh(){ try{ window.dispatchEvent(new StorageEvent('storage',{key:DB_KEY})); }catch(e){} }
+async function srvPull(){ const j=await fetch('api/db',{cache:'no-store'}).then(r=>r.json()); if(!j.db){ SRV.v=j.v; saveDB(loadDB(),true); srvPush(true); return; } // перший запуск сервера — початкові дані з цієї сторінки
+  if(j.v===SRV.v) return; SRV.v=j.v; SRV.last=JSON.stringify(j.db); localStorage.setItem(DB_KEY,SRV.last); srvRefresh(); }
+function srvPush(now){ clearTimeout(SRV.t); SRV.t=setTimeout(srvSend,now?0:250); }
+async function srvSend(){ if(SRV.busy){ SRV.again=true; return; } SRV.busy=true;
+  try{ const raw=localStorage.getItem(DB_KEY); if(!raw||raw===SRV.last) return; const r=await fetch('api/db',{method:'PUT',headers:{'content-type':'application/json'},body:JSON.stringify({base:SRV.v,db:JSON.parse(raw)})}), j=await r.json();
+    if(r.status===409){ SRV.v=j.v; localStorage.setItem(DB_KEY,JSON.stringify(j.db)); srvRefresh(); srvNote('Дані щойно змінив інший співробітник — сторінку оновлено. Повторіть останню дію, якщо її не видно.'); }
+    else { SRV.v=j.v; SRV.last=raw; } }
+  catch(e){ srvNote('Немає зв’язку з сервером — зміни збережуться, щойно він з’явиться.'); SRV.again=true; setTimeout(srvSend,5000); }
+  finally{ SRV.busy=false; if(SRV.again){ SRV.again=false; srvPush(); } } }
+function srvNote(t){ let n=document.getElementById('srvNote'); if(!n){ n=document.createElement('div'); n.id='srvNote'; n.className='srv-note'; document.body.appendChild(n); } n.textContent=t; n.classList.add('on'); clearTimeout(n._t); n._t=setTimeout(()=>n.classList.remove('on'),6000); }
+async function srvInit(){
+  if(!/^https?:/.test(location.protocol)) return;
+  try{ const r=await fetch('api/ping',{cache:'no-store'}); if(!r.ok) return; const j=await r.json(); if(!j.ok) return; }catch(e){ return; }
+  SRV.on=true; await srvPull();
+  const es=new EventSource('api/events'); es.onmessage=e=>{ const v=+e.data; if(v>SRV.v&&!SRV.busy) srvPull(); };
+}
+srvInit();
 /* ---------- файли макетів: у тестовій версії — у сховищі браузера (IndexedDB), спільному для сайту й адмінки.
    У робочій версії — хмарне сховище на сервері. ---------- */
 const FSTORE={
   _db:null,
   open(){ return this._db||(this._db=new Promise((res,rej)=>{ const r=indexedDB.open('druk_files',1); r.onupgradeneeded=()=>r.result.createObjectStore('f'); r.onsuccess=()=>res(r.result); r.onerror=()=>rej(r.error); })); },
-  async put(blob){ const id='f'+Date.now().toString(36)+Math.random().toString(36).slice(2,7), db=await this.open();
+  async put(blob){ if(SRV.on){ const r=await fetch('api/files',{method:'POST',headers:{'x-name':encodeURIComponent(blob.name||'file'),'content-type':blob.type||'application/octet-stream'},body:blob}); if(!r.ok) throw new Error('upload'); return (await r.json()).fid; }
+    const id='f'+Date.now().toString(36)+Math.random().toString(36).slice(2,7), db=await this.open();
     await new Promise((res,rej)=>{ const t=db.transaction('f','readwrite'); t.objectStore('f').put(blob,id); t.oncomplete=res; t.onerror=()=>rej(t.error); }); return id; },
-  async get(id){ if(!id) return null; const db=await this.open(); return new Promise((res,rej)=>{ const q=db.transaction('f').objectStore('f').get(id); q.onsuccess=()=>res(q.result||null); q.onerror=()=>rej(q.error); }); },
-  async del(id){ if(!id) return; const db=await this.open(); return new Promise(res=>{ const t=db.transaction('f','readwrite'); t.objectStore('f').delete(id); t.oncomplete=res; t.onerror=res; }); },
+  async get(id){ if(!id) return null; if(SRV.on){ const r=await fetch('api/files/'+id); if(r.ok) return await r.blob(); }
+    const db=await this.open(); return new Promise((res,rej)=>{ const q=db.transaction('f').objectStore('f').get(id); q.onsuccess=()=>res(q.result||null); q.onerror=()=>rej(q.error); }); },
+  async del(id){ if(!id) return; if(SRV.on){ fetch('api/files/'+id,{method:'DELETE'}).catch(()=>{}); return; } const db=await this.open(); return new Promise(res=>{ const t=db.transaction('f','readwrite'); t.objectStore('f').delete(id); t.oncomplete=res; t.onerror=res; }); },
 };
 const fsize=b=>b<1048576?Math.max(1,Math.round(b/1024))+' КБ':(b/1048576).toFixed(b<1e8?1:0)+' МБ';
 // тестовий макет для демо-замовлень без файлу: картинка з номером і розміром у пропорціях виробу
