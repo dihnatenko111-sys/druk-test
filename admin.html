@@ -6,7 +6,7 @@
 <title>Адмінка друку</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="app.css?v=23">
+<link rel="stylesheet" href="app.css?v=24">
 <style>
 /* ---------- адмінка ---------- */
 .atop{display:flex;align-items:center;gap:16px;padding:12px 24px;flex-wrap:wrap}
@@ -111,11 +111,11 @@ select.ed{padding-right:24px;background-position:right 8px center}
 
 <script>
 // нова версія сайту: браузер міг узяти сторінку з кешу — перевіряємо номер збірки й перезавантажуємо
-(function(){ var B='23'; if(B.indexOf('__')===0) return; fetch('version.txt?t='+Date.now(),{cache:'no-store'}).then(function(r){ return r.ok?r.text():''; }).then(function(v){ v=(v||'').trim(); var u=new URL(location.href);
+(function(){ var B='24'; if(B.indexOf('__')===0) return; fetch('version.txt?t='+Date.now(),{cache:'no-store'}).then(function(r){ return r.ok?r.text():''; }).then(function(v){ v=(v||'').trim(); var u=new URL(location.href);
   if(v&&v!==B&&u.searchParams.get('b')!==v){ u.searchParams.set('b',v); location.replace(u.toString()); } }).catch(function(){}); })();
 </script>
-<script src="shared.js?v=23"></script>
-<script src="viewer.js?v=23"></script>
+<script src="shared.js?v=24"></script>
+<script src="viewer.js?v=24"></script>
 <script>
 /* =====================================================================
    АДМІНКА + CRM. Тестові дані, в пам'яті сторінки.
@@ -265,6 +265,7 @@ function pDash(){
     ${buckets.map(([n,f])=>{ const l=work.filter(f); return `<tr><td>${n==='Прострочені'&&l.length?`<span class="badge b-red">${n}</span>`:n}</td><td class="r">${l.length}</td><td class="r">${fmt1(l.reduce((a,o)=>a+m2(o),0))}</td><td>${l.map(o=>`<a data-go="order/${o.id}">${o.id}</a>`).join(', ')||'—'}</td></tr>`; }).join('')}</tbody></table></div></div>
    <div class="card flush"><div class="bar"><b>За статусами</b></div><div class="tbl-wrap"><table class="tbl compact" style="min-width:380px"><thead><tr><th>Статус</th><th class="r">Замовлень</th><th class="r">м²</th></tr></thead><tbody>
     ${byStatus.map(([s,l])=>`<tr><td>${badge(s)}</td><td class="r">${l.length}</td><td class="r">${fmt1(l.reduce((a,o)=>a+m2(o),0))}</td></tr>`).join('')}</tbody></table></div></div></div>`;
+  if(isOwner()&&SRV.on) h+=`<div class="card" id="diskCard" style="font-size:13.5px"><b>Місце на сервері</b> <span class="muted">рахую…</span></div>`;
   if(can('profit')){
     const from=dt(-U.period,0), done=ORD.filter(o=>['ready','sent','done'].includes(o.st)&&o.ready>=from);
     const rows={}; let rev=0,cost=0;
@@ -280,6 +281,8 @@ function pDash(){
   }
   if(can('reports')) h+=`<div class="page-h" style="margin-top:8px"><h1 style="font-size:19px">Звіт по останніх замовленнях</h1><div class="acts"><a class="btn" data-go="reports">Усі звіти →</a></div></div><div class="card flush">${reportTable(visibleOrders().slice().sort((a,b)=>b.d-a.d).slice(0,8),true)}</div>`;
   app.innerHTML=h;
+  if(isOwner()&&SRV.on) fetch('api/stats').then(r=>r.json()).then(st=>{ const n=document.getElementById('diskCard'); if(!n) return; const G=b=>b==null?'—':(b/1073741824).toFixed(1)+' ГБ', low=st.free!=null&&st.free<20*1073741824;
+    n.innerHTML=`<b>Місце на сервері</b> · макети займають <b>${G(st.used)}</b> (${st.files} файлів) · вільно <b style="color:${low?'var(--bad)':'var(--ok)'}">${G(st.free)}</b>${st.total?` з ${G(st.total)}`:''}<div class="muted" style="margin-top:4px">Макети закритих замовлень прибираються з сервера через ${st.keepDays} дн. — на ПК друкаря вони лишаються.${low?' <b style="color:var(--bad)">Місця мало — збільште диск або зменшіть строк зберігання.</b>':''}</div>`; }).catch(()=>{});
 }
 
 /* ---------- спільний фільтр за датою створення ---------- */
