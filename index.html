@@ -1,17 +1,18 @@
 <!doctype html>
-<html lang="uk">
-<head>
+<html lang="uk" data-theme="light">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="robots" content="noindex, nofollow">
-<title>Широкоформатний друк</title>
+<link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+<title>PrintTop — тестова версія</title>
+<meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="app.css?v=24">
+<link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700&family=Fira+Sans+Extra+Condensed:wght@500;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="app.css?v=25">
+<link rel="stylesheet" href="site.css?v=25">
 <style>
 /* Вхідна сторінка тестової версії: дві картки-входи і тестові доступи. Кольори — з app.css */
 .start{max-width:960px;margin:0 auto;padding-block:40px 56px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:grid;gap:24px}
-.start h1{font-size:30px;letter-spacing:-.02em;margin:0;text-wrap:balance}
+.start h1{font:800 48px/1 var(--h);margin:0;text-wrap:balance}
 .start .lead{color:var(--muted);margin:6px 0 0;max-width:62ch;font-size:15px}
 .doors{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
 .door{display:flex;flex-direction:column;gap:10px;background:var(--card);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow);padding:22px;color:var(--ink);transition:border-color .12s,transform .12s}
@@ -30,19 +31,18 @@
 .note{font-size:13px;color:var(--muted);margin:0}
 .flow ol{margin:0;padding:14px 18px 6px 38px;display:grid;gap:10px;font-size:14px;line-height:1.5}
 .flow code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12.5px;background:var(--soft);padding:1px 5px;border-radius:5px}
-@media (max-width:640px){ .doors{grid-template-columns:minmax(0,1fr)} .start h1{font-size:24px} }
+@media (max-width:640px){ .doors{grid-template-columns:minmax(0,1fr)} .start h1{font-size:38px} }
 </style>
-</head>
-<body>
 
 <script>
 // нова версія сайту: браузер міг узяти сторінку з кешу — перевіряємо номер збірки й перезавантажуємо
-(function(){ var B='24'; if(B.indexOf('__')===0) return; fetch('version.txt?t='+Date.now(),{cache:'no-store'}).then(function(r){ return r.ok?r.text():''; }).then(function(v){ v=(v||'').trim(); var u=new URL(location.href);
+(function(){ var B='25'; if(B.indexOf('__')===0) return; fetch('version.txt?t='+Date.now(),{cache:'no-store'}).then(function(r){ return r.ok?r.text():''; }).then(function(v){ v=(v||'').trim(); var u=new URL(location.href);
   if(v&&v!==B&&u.searchParams.get('b')!==v){ u.searchParams.set('b',v); location.replace(u.toString()); } }).catch(function(){}); })();
 </script>
 <main class="start">
   <div class="intro">
-    <h1>Широкоформатний друк — тестова версія</h1>
+    <div class="logo" style="margin-bottom:28px"><i></i><span>PrintTop</span><span class="tld">.com.ua</span></div>
+    <h1>Тестова версія сайту</h1>
     <p class="lead">Сайт для клієнтів з калькулятором і особистим кабінетом, а також адмінка з CRM для команди. Сайт і адмінка пов’язані: замовлення з сайту одразу з’являється в адмінці, а ціни, статуси й повідомлення з адмінки — на сайті. Дані тестові й зберігаються у вашому браузері.</p>
   </div>
 
@@ -93,5 +93,3 @@
 <script>
 document.getElementById('resetDb').addEventListener('click',()=>{ try{ localStorage.removeItem('druk_db_v1'); sessionStorage.clear(); indexedDB.deleteDatabase('druk_files'); }catch(e){} document.getElementById('resetMsg').textContent='Дані повернуто до початкових.'; });
 </script>
-</body>
-</html>

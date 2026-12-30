@@ -3,10 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Адмінка друку</title>
+<title>PrintTop — адмінка</title>
+<link rel="icon" href="img/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="app.css?v=24">
+<link rel="stylesheet" href="app.css?v=25">
 <style>
 /* ---------- адмінка ---------- */
 .atop{display:flex;align-items:center;gap:16px;padding:12px 24px;flex-wrap:wrap}
@@ -103,7 +104,7 @@ select.ed{padding-right:24px;background-position:right 8px center}
 </head>
 <body>
 <header><div class="atop">
-  <div class="logo"><i></i><span id="brand">НазваДрук</span><small>адмінка</small></div>
+  <div class="logo"><i></i><span id="brand">PrintTop</span><small>адмінка</small></div>
   <div class="who" id="who"></div>
 </div></header>
 <div class="alay"><nav class="side" id="side"></nav><main class="amain" id="app"></main></div>
@@ -111,11 +112,11 @@ select.ed{padding-right:24px;background-position:right 8px center}
 
 <script>
 // нова версія сайту: браузер міг узяти сторінку з кешу — перевіряємо номер збірки й перезавантажуємо
-(function(){ var B='24'; if(B.indexOf('__')===0) return; fetch('version.txt?t='+Date.now(),{cache:'no-store'}).then(function(r){ return r.ok?r.text():''; }).then(function(v){ v=(v||'').trim(); var u=new URL(location.href);
+(function(){ var B='25'; if(B.indexOf('__')===0) return; fetch('version.txt?t='+Date.now(),{cache:'no-store'}).then(function(r){ return r.ok?r.text():''; }).then(function(v){ v=(v||'').trim(); var u=new URL(location.href);
   if(v&&v!==B&&u.searchParams.get('b')!==v){ u.searchParams.set('b',v); location.replace(u.toString()); } }).catch(function(){}); })();
 </script>
-<script src="shared.js?v=24"></script>
-<script src="viewer.js?v=24"></script>
+<script src="shared.js?v=25"></script>
+<script src="viewer.js?v=25"></script>
 <script>
 /* =====================================================================
    АДМІНКА + CRM. Тестові дані, в пам'яті сторінки.
@@ -908,7 +909,7 @@ function sTexts(){
 }
 
 function sBrand(){
-  const b=CFG.brand=CFG.brand||{name:'НазваДрук',color:'',logo:''};
+  const b=CFG.brand=CFG.brand||{name:'PrintTop',color:'',logo:''};
   return `<div class="card" style="max-width:640px"><div style="display:grid;gap:14px">
     <div><div class="lbl">Назва</div><input class="inp" data-s="bName" value="${esc(b.name||'')}"></div>
     <div><div class="lbl">Логотип</div><div style="display:flex;gap:12px;align-items:center">${b.logo?`<img src="${b.logo}" alt="Логотип" style="width:56px;height:56px;object-fit:contain;border:1px solid var(--line);border-radius:10px;background:#fff">`:''}
@@ -1010,7 +1011,7 @@ function settingsChange(t){
     case 'vq': CFG.volume[i].q=n; break; case 'vd': CFG.volume[i].d=(n||0)/100; break;
     case 'gmarkup': CFG.markup=(n||0)/100; break; case 'gmarginRoll': CFG.marginRoll=(n||0)/10; break; case 'gmarginSheet': CFG.marginSheet=(n||0)/10; break; case 'gleftoverMin': CFG.leftoverMin=(n||0)/10; break;
     case 'gpvhBase': CFG.pvhCut.base=n||0; break; case 'gpvhMm': CFG.pvhCut.perMm=n||0; break;
-    case 'bName': CFG.brand.name=v.trim()||'НазваДрук'; applyBrand(); break; case 'bColor': CFG.brand.color=v; applyBrand(); break;
+    case 'bName': CFG.brand.name=v.trim()||'PrintTop'; applyBrand(); break; case 'bColor': CFG.brand.color=v; applyBrand(); break;
     case 'bLogo': if(t.files[0]) shrinkImg(t.files[0]).then(src=>{ CFG.brand.logo=src; applyBrand(); persist(); rr(); }); break;
     case 'machN': CFG.machines[i].n=v; break; case 'ccn': CFG.ccats[i].n=v; break; case 'cck': if(n>0) CFG.ccats[i].k=n/100; break;
     case 'rOn': CFG.remind.on=t.checked; redraw=true; break; case 'rDay': CFG.remind.onDay=t.checked; redraw=true; break; case 'rOver': CFG.remind.overdue=t.checked; redraw=true; break; case 'rEvery': CFG.remind.every=Math.max(0,n||0); redraw=true; break;

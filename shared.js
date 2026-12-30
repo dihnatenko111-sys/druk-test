@@ -25,7 +25,7 @@ const CFG = {
   printMax:{eco:1600,eco2:1600,uv:1600,uvw:1600,uvwc:1600},
   overlap:20,
   // канали надсилання рахунків (бізнес-акаунти; у тестовій версії відправка імітується)
-  brand:{name:'НазваДрук',color:'',logo:''},
+  brand:{name:'PrintTop',color:'',logo:''},
   msg:{auto:true,email:{on:true,v:'office@druk.test'},tg:{on:true,v:'@druk_orders_bot'},wa:{on:true,v:'+380 44 000 00 00'},vb:{on:false,v:''}},       // нахльост при поділі на частини, мм
   levels:[{id:'retail',name:'Базовий',d:0},{id:'regular',name:'Постійний',d:0},{id:'partner',name:'Партнер',d:0},{id:'agency',name:'Агенція',d:0}],
   volume:[{q:1,d:0}],  // знижка від тиражу
@@ -479,7 +479,7 @@ function ready(term,extraDays=0){
   if(term.hours){ d.setHours(d.getHours()+term.hours); if(d.getHours()>=19){ d.setDate(d.getDate()+1); d.setHours(12,0,0,0);} if(d.getDay()===0) d.setDate(d.getDate()+1); lab=term.hours+'ч';
     for(let n=extraDays;n>0;){ d.setDate(d.getDate()+1); if(d.getDay()!==0) n--; } if(extraDays) lab+='+'+extraDays+'д'; }
   else { let n=term.days+extraDays; while(n>0){ d.setDate(d.getDate()+1); if(d.getDay()!==0) n--; } lab=(term.days+extraDays)+'д'; }
-  return {lab,d,txt:`на ${String(d.getDate()).padStart(2,'0')} ${String(d.getMonth()+1).padStart(2,'0')}, ${WD[d.getDay()]}`};
+  return {lab,d,txt:`на ${String(d.getDate()).padStart(2,'0')}.${String(d.getMonth()+1).padStart(2,'0')}, ${WD[d.getDay()]}`};
 }
 
 /* =====================================================================
@@ -620,7 +620,9 @@ function docHtml(x){
 }
 function orderLines(o,name){ const L=[[name,o.tir*(o.kits||1),'шт',o.sum]]; if(o.rework) L.push([`Доопрацювання макета (№${o.id})`,1,'посл.',o.rework]); if(o.dlv) L.push([`Доставка Новою Поштою (№${o.id})`,1,'посл.',o.dlv]); return L; }
 // бренд з налаштувань: назва, колір, логотип — на сайті й в адмінці
-function applyBrand(){ const b=CFG.brand||{}; if(b.name) document.querySelectorAll('.bn,#brand').forEach(n=>{ n.textContent=b.name; });
+function applyBrand(){ const b=CFG.brand||{}; if(b.name==='НазваДрук'||b.name==='dodruku') b.name='PrintTop';
+  document.querySelectorAll('.tld').forEach(n=>{ n.hidden=b.name!=='PrintTop'; });
+  if(b.name) document.querySelectorAll('.bn,#brand').forEach(n=>{ n.textContent=b.name; });
   if(b.color){ document.documentElement.style.setProperty('--accent',b.color); document.documentElement.style.setProperty('--accent-2',b.color); }
   document.querySelectorAll('.logo i').forEach(i=>{ i.style.backgroundImage=b.logo?`url(${b.logo})`:''; i.classList.toggle('img',!!b.logo); }); }
 // повна сума замовлення: друк + доопрацювання макета + доставка (окремі статті)

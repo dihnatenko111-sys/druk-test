@@ -1,30 +1,38 @@
 <!doctype html>
-<html lang="uk">
+<html lang="uk" data-theme="light">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Широкоформатний друк</title>
+<title>PrintTop — широкоформатний друк банерів, плівки, плакатів і холстів</title>
+<meta name="description" content="Широкоформатний друк за вашим розміром: банери, плівка, плакати, холст. Вкажіть розмір і одразу побачите ціну.">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" href="img/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="app.css?v=24">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700&family=Fira+Sans+Extra+Condensed:wght@500;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="app.css?v=25">
+<link rel="stylesheet" href="site.css?v=25">
 </head>
 <body>
 
 <header><div class="top">
-  <div class="logo"><i></i><span class="bn">НазваДрук</span></div>
-  <nav class="menu" id="menu"></nav>
-</div></header>
+  <a class="logo" data-go="" href="#" aria-label="На головну"><i></i><span class="bn">PrintTop</span><span class="tld">.com.ua</span></a>
+  <nav class="nav" id="nav" aria-label="Каталог"></nav>
+  <div class="hdr-r" id="hdrR"></div>
+</div>
+<nav class="menu" id="menu" aria-label="Кабінет"></nav></header>
 
 <main class="wrap" id="app"></main>
 
 <footer><div class="wrap">
-  <div><b>© 2026 <span class="bn">НазваДрук</span></b><br><a style="color:#a5b4fc" data-go="page/offer">Публічна оферта</a> / <a style="color:#a5b4fc" data-go="page/terms">Умови використання</a></div>
-  <div><b>Режим роботи</b>
-    <table><tr><td></td><td>офіс</td><td>склад</td></tr>
-      <tr><td>Понеділок – П'ятниця</td><td>9:00 — 19:30</td><td>9:00 — 18:00</td></tr>
-      <tr><td>Субота</td><td>9:30 — 17:30</td><td>9:00 — 18:00</td></tr></table>
-    <div style="margin-top:8px">Автоматичний прийом та виготовлення замовлень — 24/7</div></div>
-  <div><div class="tel">0 800 00-00-00</div>+380 (00) 000-00-00<br>+380 (00) 000-00-00</div>
+  <div><a class="logo" data-go="" href="#"><i></i><span class="bn">PrintTop</span><span class="tld">.com.ua</span></a><p>Широкоформатний друк за вашим розміром. Замовлення на сайті приймаємо цілодобово.</p></div>
+  <div><h3>Друк</h3><a data-go="banner">Банер</a><a data-go="film">Плівка</a><a data-go="posters">Папір і плакати</a><a data-go="canvas">Холст</a><a data-go="custom">Індивідуальне замовлення</a></div>
+  <div><h3>Клієнтам</h3><a data-go="products">Ціни й розміри</a><a data-act="req">Вимоги до макета</a><a data-go="orders">Мої замовлення</a><a data-go="page/offer">Публічна оферта</a><a data-go="page/terms">Умови використання</a></div>
+  <div><a class="tel" href="tel:0800000000">0 800 00-00-00</a>+380 (00) 000-00-00<br>+380 (00) 000-00-00
+    <table style="margin-top:16px"><tr><td></td><td>офіс</td><td>склад</td></tr>
+      <tr><td>Пн–Пт</td><td>9:00–19:30</td><td>9:00–18:00</td></tr>
+      <tr><td>Сб</td><td>9:30–17:30</td><td>9:00–18:00</td></tr></table></div>
+  <div class="cp">© 2026 <span class="bn">PrintTop</span></div>
 </div></footer>
 
 <aside class="drawer" id="drawer"></aside>
@@ -32,11 +40,11 @@
 
 <script>
 // нова версія сайту: браузер міг узяти сторінку з кешу — перевіряємо номер збірки й перезавантажуємо
-(function(){ var B='24'; if(B.indexOf('__')===0) return; fetch('version.txt?t='+Date.now(),{cache:'no-store'}).then(function(r){ return r.ok?r.text():''; }).then(function(v){ v=(v||'').trim(); var u=new URL(location.href);
+(function(){ var B='25'; if(B.indexOf('__')===0) return; fetch('version.txt?t='+Date.now(),{cache:'no-store'}).then(function(r){ return r.ok?r.text():''; }).then(function(v){ v=(v||'').trim(); var u=new URL(location.href);
   if(v&&v!==B&&u.searchParams.get('b')!==v){ u.searchParams.set('b',v); location.replace(u.toString()); } }).catch(function(){}); })();
 </script>
-<script src="shared.js?v=24"></script>
-<script src="viewer.js?v=24"></script>
+<script src="shared.js?v=25"></script>
+<script src="viewer.js?v=25"></script>
 <script>
 /* =====================================================================
    РЕНДЕР
@@ -44,36 +52,112 @@
 const $=s=>document.querySelector(s);
 const app=$('#app');
 
-const crumbs=extra=>`<div class="crumbs"><a data-go="">Оформлення нового замовлення</a><span>/</span>${extra?`<a data-go="">Широкоформатний друк</a><span>/</span>${extra}`:'Широкоформатний друк'}</div>
-  <div class="tabs"><a class="${VIEW==='products'?'on':''}" data-go="products">Продукти</a><a class="${VIEW==='products'?'':'on'}" data-go="">Широкоформатний друк</a><a title="Обране">☆</a></div>`;
+const crumbs=extra=>`<div class="crumbs"><a data-go="">Головна</a><span>/</span>${extra||'Ціни й розміри'}</div>`;
 
 let VIEW='';
-/* ---------- вкладка «Продукти»: усі стандартні розміри виробів з ціною «від» ---------- */
-function fromPrice(c,z){ // найнижча ціна за 1 шт серед доступних матеріалів і якостей
-  let best=null;
-  for(const m of c.mats||[]){ if(m.na) continue; for(const k of c.q){ if(m.pr[k]==null&&!(m.fx&&m.fx[z[0]+'x'+z[1]]&&m.fx[z[0]+'x'+z[1]][k]!=null)) continue;
-    if(c.fixed&&!(m.fx&&m.fx[z[0]+'x'+z[1]]&&m.fx[z[0]+'x'+z[1]][k]!=null)) continue;
-    const v=calcSum(c,m,k,z[0],z[1],1); if(v>0&&(best==null||v<best)) best=v; } }
+/* ---------- ціна «від»: рахує та сама price(), що й калькулятор, тому суми збігаються ---------- */
+const VI0=id=>id==='canvas'?1:0; // холст у каталозі — друк без підрамника
+function quote(id,w,h,n=1,vi=VI0(id)){ // найдешевше поєднання матеріалу і якості: {v,mi,qk}
+  const c=CATS[id]; if(!c||!(w>0&&h>0)) return null; const keep={...S}; let best=null;
+  try{ S.cat=id; S.vid=vi; S.opts={}; S.kits=1; S.standMode=0; const list=stdList(), i=list.findIndex(z=>z[0]===w&&z[1]===h); S.std=Math.max(0,i); S.sizes=i>=0?[]:[{w,h}];
+    const T=TERMS[c.terms], t=T.find(x=>x.id==='d1')||T[0];
+    (c.mats||[]).forEach((m,mi)=>{ if(m.na) return; for(const qk of c.q){ if(m.pr[qk]==null) continue; const p=price(c,m,qk,0,t,n); if(p&&p.total>0&&(!best||p.total<best.v)) best={v:p.total,mi,qk}; } });
+  } finally { Object.assign(S,keep); }
   return best;
 }
+const minM2=c=>Math.min(...c.mats.filter(m=>!m.na).flatMap(m=>c.q.map(k=>m.pr[k]).filter(v=>v>0)));
+
+/* ---------- малюнки виробів у масштабі ---------- */
+let artN=0;
+function art(id,x,y,w,h){ // умовне зображення на виробі
+  if(id==='canvas') return `<image href="img/sample.webp" x="${x}" y="${y}" width="${w}" height="${h}" preserveAspectRatio="xMidYMid slice"/>`;
+  const A={banner:'<path fill="#fff" d="M0 0h100v100H0z"/><circle cx="66" cy="42" r="44" fill="#ffcf0d"/><path fill="#141414" d="M0 42c26 4 34 40 62 58H0z"/>',
+    posters:'<path fill="#ffcf0d" d="M0 0h100v100H0z"/><path fill="#fff" d="M0 100V48c30 0 52 22 52 52z"/><path fill="#141414" d="M100 40v60H52c0-34 20-58 48-60z"/>',
+    film:'<path fill="#141414" d="M0 0h100v100H0z"/><path fill="#ffcf0d" d="M0 0h58c10 26-14 34-10 56 3 18-20 26-48 18z"/><circle cx="80" cy="76" r="20" fill="#fff"/>'}[id]||'<path fill="#ffcf0d" d="M0 0h100v100H0z"/>';
+  return `<svg x="${x}" y="${y}" width="${w}" height="${h}" viewBox="0 0 100 100" preserveAspectRatio="xMidYMid slice">${A}</svg>`;
+}
+const person=(x,y,k)=>`<g transform="translate(${x} ${y}) scale(${k})" fill="#aeb4b8"><circle cx="24" cy="12" r="11"/><path d="M12 27h24c7 0 10 5 10 11v48c0 7-8 7-8 0V46h-2v124c0 7-10 7-10 0v-68h-4v68c0 7-10 7-10 0V46h-2v40c0 7-8 7-8 0V38c0-6 3-11 10-11z"/></g>`; // зріст 175 см
+const phone=(x,y,k)=>`<g transform="translate(${x} ${y}) scale(${k})"><rect width="7.2" height="15" rx="1.1" fill="#aeb4b8"/><rect x=".5" y=".6" width="6.200" height="13.800" rx=".7" fill="#e4e7e9"/></g>`; // телефон 15 см
+function sizeDraw(id,w,h,H,W){ // w,h у см; поруч — людина або телефон для порівняння
+  const big=Math.max(w,h)>=90, rh=big?175:15, rw=big?48:7.2, gap=big?14:3, k=Math.min(H/Math.max(h,rh),W/(w+gap+rw)), T=Math.max(h,rh)*k, TW=(w+gap+rw)*k;
+  return `<svg width="${TW.toFixed(1)}" height="${T.toFixed(1)}" viewBox="0 0 ${TW} ${T}" preserveAspectRatio="xMidYMax meet" aria-hidden="true">${art(id,0,T-h*k,w*k,h*k)}<rect x=".5" y="${T-h*k+.5}" width="${w*k-1}" height="${h*k-1}" fill="none" stroke="#141414" stroke-opacity=".25"/>${big?person((w+gap)*k,T-175*k,k):phone((w+gap)*k,T-15*k,k)}</svg>`;
+}
+
+/* ---------- «Ціни й розміри» ---------- */
 function renderProducts(){
   const cats=ORDER.filter(id=>!CATS[id].hidden&&CATS[id].kind!=='form');
-  app.innerHTML=crumbs()+cats.map(id=>{ const c=CATS[id], vids=c.kind==='stand'?c.vids:[null];
-    const rows=vids.flatMap((v,vi)=>(v?v.sizes:c.std).map((z,i)=>{ const name=(v?v.n+' ':'')+(v?(z[3]||''):(z[2]||'')), pr=c.kind==='stand'?z[2]:fromPrice(c,z);
-      return `<tr class="row" data-prod="${id}|${i}|${vi}"><td><b>${z[0]} × ${z[1]} мм</b></td><td>${esc(name.trim())||'—'}</td><td class="r">${fmt1(z[0]*z[1]/1e6)} м²</td><td class="r">${pr!=null?'від <b>'+fmt(pr)+'</b> грн':'<span class="muted">за запитом</span>'}</td><td class="r"><span class="lnk">Розрахувати →</span></td></tr>`; }));
-    return `<div class="card flush"><div class="bar"><b style="font-size:16px">${esc(c.n)}</b><span class="muted" style="font-size:13px">${esc(c.d||'')}</span><span class="grow"></span><a data-go="${id}">Свій розмір →</a></div>
-      <div class="tbl-wrap"><table class="tbl compact" style="min-width:560px"><thead><tr><th>Розмір</th><th>Назва</th><th class="r">Площа</th><th class="r">Ціна за 1 шт</th><th></th></tr></thead><tbody>${rows.join('')}</tbody></table></div></div>`; }).join('')+
-    `<p class="foot-note">Ціна «від» — найдешевший матеріал і якість друку для цього розміру, без додаткових послуг.</p>`;
+  app.innerHTML=crumbs()+`<div class="p-head" style="grid-template-columns:minmax(0,1fr)"><div><h1>Ціни й розміри</h1><p>Готові формати з ціною за одну штуку. Поруч із виробом — людина або телефон, щоб оцінити розмір.</p></div></div>
+   <nav class="jump" aria-label="Розділи">${cats.map(id=>`<a data-jump="${id}">${esc(CATS[id].n)}</a>`).join('')}</nav>`+
+   cats.map(id=>{ const c=CATS[id], vids=c.kind==='stand'?c.vids:[null];
+    const rows=vids.flatMap((v,vi)=>(v?v.sizes:c.std).map((z,i)=>{ const name=((v?v.n+' ':'')+(v?(z[3]||''):(z[2]||''))).trim(), dm=`${z[0]} × ${z[1]} мм`, q=c.kind==='stand'?{v:z[2]}:quote(id,z[0],z[1]);
+      return `<button class="pc-card" data-prod="${id}|${i}|${v?vi:VI0(id)}"><div class="dr">${sizeDraw(id,z[0]/10,z[1]/10,160,196)}</div><b>${esc(name)||dm}</b><span class="dm">${name?dm:fmt1(z[0]*z[1]/1e6)+' м²'}</span><span class="pr">${q?`від <strong>${fmt(q.v)}</strong> грн`:'Ціна за запитом'}</span></button>`; }));
+    return `<section class="psec" id="p-${id}"><div class="sec-h"><div><h2>${esc(c.n)}</h2><p>${esc(c.d||'')}${id==='canvas'?' Ціни — за друк на холсті без підрамника.':''}</p></div></div>
+      <div class="pgrid">${rows.join('')}<button class="pc-card own" data-go="${id}"><b>Свій розмір</b><span>Введіть ширину й висоту — порахуємо ціну</span></button></div></section>`; }).join('')+
+    `<p class="foot-note muted">«Від» — ціна з найдешевшим матеріалом і якістю друку, без додаткових послуг.</p>`;
 }
+
+/* ---------- головна ---------- */
+const PH={banner:['img/banner.webp','Банер з люверсами на фасаді'],film:['img/film.webp','Поклейка плівки на вітрину'],posters:['img/posters.webp','Плакати на стіні'],canvas:['img/canvas.webp','Холст на підрамнику']};
+const HQ={cat:'banner',w:2000,h:1000,n:1};
+const homeCats=()=>['banner','film','posters','canvas'].filter(id=>CATS[id]&&!CATS[id].hidden);
+function hqPrice(){
+  const box=$('#qcP'); if(!box) return; const q=quote(HQ.cat,HQ.w,HQ.h,HQ.n), c=CATS[HQ.cat];
+  box.innerHTML=q?`<b>від ${fmt(q.v)} грн</b><span>${esc(c.mats[q.mi].n)}</span>`:`<b>—</b><span>${HQ.w>0&&HQ.h>0?'Такий розмір порахує менеджер':'Вкажіть ширину й висоту'}</span>`;
+}
+const SHELF=[['canvas',900,600,'Холст'],['posters',594,841,'Плакат А1'],['banner',800,2000,'Roll-up'],['posters',1200,1800,'Сітілайт'],['banner',3000,2000,'Press wall'],['banner',6000,3000,'Бігборд']];
 function renderHome(){
-  app.innerHTML=crumbs()+`<div class="tiles">${ORDER.filter(id=>!CATS[id].hidden).map(id=>{const c=CATS[id];return `<a class="tile" data-go="${id}"><div class="ico">${I[c.ico]}</div><b>${c.n}</b><span>${c.d}</span></a>`}).join('')}</div>`;
+  const K=.74, shelf=SHELF.filter(x=>CATS[x[0]]&&!CATS[x[0]].hidden), other=ORDER.filter(id=>!CATS[id].hidden&&!PH[id]&&CATS[id].kind!=='form');
+  app.innerHTML=`<section class="hero"><div>
+    <h1>Широкий формат за вашим розміром</h1>
+    <p class="lead">Банери, плівка, плакати й холсти. Введіть розмір — ціна з’явиться одразу.</p>
+    <div class="qc" id="qc"><div class="qc-t" role="group" aria-label="Що друкуємо">${homeCats().map(id=>`<button data-hq="${id}" class="${id===HQ.cat?'on':''}">${id==='posters'?'Плакат':esc(CATS[id].n)}</button>`).join('')}</div>
+     <div class="qc-b"><div class="qc-f"><label>Ширина, мм<input class="inp" type="number" inputmode="numeric" min="50" data-hqf="w" value="${HQ.w}"></label><label>Висота, мм<input class="inp" type="number" inputmode="numeric" min="50" data-hqf="h" value="${HQ.h}"></label><label>Кількість<input class="inp" type="number" inputmode="numeric" min="1" data-hqf="n" value="${HQ.n}"></label></div>
+     <div class="qc-r"><div class="qc-p" id="qcP" aria-live="polite"></div><button class="btn pri big" data-hqgo>Перейти до замовлення</button></div></div></div>
+   </div><div class="hero-img"><img src="img/hero.webp" alt="Банер виходить із широкоформатного плотера" width="1536" height="1024" fetchpriority="high"></div></section>
+
+  <section class="sec"><div class="sec-h"><h2>Що друкуємо</h2><a data-go="products">Усі ціни й розміри</a></div>
+   <div class="cats">${[...homeCats(),...other].map(id=>{ const c=CATS[id], m=c.mats&&c.mats.length?minM2(c):null; return `<a class="cat" data-go="${id}" href="#${id}">${PH[id]?`<div class="ph"><img src="${PH[id][0]}" alt="${PH[id][1]}" loading="lazy"></div>`:''}<h3>${esc(c.n)}</h3><p>${esc(c.d)}</p>${isFinite(m)&&m?`<span class="from">від ${fmt1(m)} грн/м²</span>`:''}</a>`; }).join('')}</div>
+   ${CATS.custom&&!CATS.custom.hidden?`<div class="custom"><div><b>Нестандартне завдання</b><span>Кілька виробів, монтаж або матеріал, якого немає в списку. Опишіть — менеджер порахує.</span></div><button class="btn" data-go="custom">Описати завдання</button></div>`:''}</section>
+
+  <section class="sec"><div class="sec-h"><div><h2>Розміри поруч із людиною</h2><p>Усе намальовано в одному масштабі, зріст людини — 175 см. Натисніть на виріб, щоб порахувати ціну.</p></div></div>
+   <div class="scale"><div class="scale-row"><div style="width:42px"><svg width="40" height="${175*K}" viewBox="0 0 48 175" aria-hidden="true">${person(0,0,1)}</svg></div>${shelf.map(([id,w,h,n])=>{ const W=w/10*K,H=h/10*K; return `<a class="scale-it" style="width:${Math.max(W,100)}px;justify-content:center" data-shelf="${id}|${w}|${h}" href="#${id}" aria-label="${n}"><svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}">${art(id,0,0,W,H)}<rect x=".5" y=".5" width="${W-1}" height="${H-1}" fill="none" stroke="#141414" stroke-opacity=".3"/></svg></a>`; }).join('')}</div>
+   <div class="scale-lb"><div style="width:42px"></div>${shelf.map(([id,w,h,n])=>{ const q=quote(id,w,h); return `<a style="width:${Math.max(w/10*K,100)}px" data-shelf="${id}|${w}|${h}" href="#${id}"><b>${n}</b><span>${fmt1(w/1000)} × ${fmt1(h/1000)} м</span>${q?`<br>від ${fmt(q.v)} грн`:''}</a>`; }).join('')}</div></div></section>
+
+  <section class="sec"><div class="sec-h"><h2>Як замовити</h2></div><ol class="how">
+   <li><i>1</i><b>Порахуйте ціну</b><span>Розмір, матеріал, якість друку, люверси чи порізка. Сума змінюється одразу.</span></li>
+   <li><i>2</i><b>Завантажте макет</b><span>Під час оформлення або пізніше в кабінеті. Файл можна переглянути просто на сайті.</span></li>
+   <li><i>3</i><b>Ми перевіримо файл</b><span>Дизайнер перевіряє розмір, вильоти й кольори. Якщо щось не так — напише, що виправити.</span></li>
+   <li><i>4</i><b>Заберіть або отримайте</b><span>Самовивіз зі складу чи Нова Пошта. Статус і номер ТТН — у кабінеті.</span></li></ol></section>
+
+  <section class="sec"><div class="req"><div class="req-t"><h2 class="h2">Який макет потрібен</h2><p>Якщо не впевнені у файлі — завантажте як є, ми перевіримо до друку.</p>
+    <dl><dt>Формат</dt><dd>PDF або TIFF</dd><dt>Кольори</dt><dd>CMYK</dd><dt>Масштаб</dt><dd>1:1, для великих виробів 1:10</dd><dt>Роздільність</dt><dd>від 72 dpi для банера, від 150 dpi для інтер’єру</dd><dt>Шрифти</dt><dd>у кривих</dd></dl>
+    <button class="btn pri" data-act="req">Повна інструкція</button></div>
+   <div class="req-v"><svg viewBox="0 0 520 360" role="img" aria-label="Схема макета: виліт, лінія різу і безпечна зона"><rect x="30" y="30" width="460" height="270" fill="#fff"/><svg x="30" y="30" width="460" height="270" viewBox="0 0 100 100" preserveAspectRatio="xMidYMid slice"><path fill="#ececec" d="M0 0h100v100H0z"/><circle cx="68" cy="44" r="26" fill="#ffcf0d"/><path fill="#d2d5d7" d="M0 52c26 2 34 24 62 48H0z"/></svg>
+     <rect x="46" y="46" width="428" height="238" fill="none" stroke="#141414" stroke-width="2.500"/><rect x="78" y="78" width="364" height="174" fill="none" stroke="#141414" stroke-width="2" stroke-dasharray="7 6"/>
+     <g fill="#141414" font-family="Golos Text,sans-serif" font-size="15" font-weight="600"><text x="90" y="104">Безпечна зона: текст і логотипи</text><text x="46" y="330">Суцільна лінія — різ, за нею виліт 3–5 мм</text></g></svg></div></div></section>
+
+  <section class="sec duo"><div><h2 class="h2">Доставка й оплата</h2><ul class="fact">
+    <li>${I.cart}<div><b>Нова Пошта</b><span>Відділення, поштомат або кур’єр — за тарифами перевізника.</span></div></li>
+    <li>${I.orders}<div><b>Самовивіз</b><span>Безкоштовно зі складу, Пн–Сб 9:00–18:00.</span></div></li>
+    <li>${I.fin}<div><b>Оплата</b><span>Картка, Apple Pay і Google Pay, оплата частинами або рахунок для компанії.</span></div></li></ul></div>
+   <div class="faq"><h2 class="h2" style="margin-bottom:12px">Питання про друк</h2>${FAQ.map(([q,a])=>`<details><summary>${q}</summary><p>${a}</p></details>`).join('')}</div></section>`;
+  hqPrice();
+}
+// відкрити калькулятор з готовим розміром і тим поєднанням, для якого показали ціну
+function openAt(id,w,h,n=1){ go(id); const c=curCat(); S.vid=VI0(id); const i=stdList().findIndex(z=>z[0]===w&&z[1]===h); S.std=Math.max(0,i); S.sizes=i>=0?[]:[{w,h}]; S.sideTir=n; S.opts={}; pickBest(); renderProduct(); window.scrollTo(0,0); }
+// вибір за замовчуванням: найдешевший доступний матеріал і якість для цього розміру
+function pickBest(){
+  const c=curCat(); if(!c||!c.mats) return; const T=TERMS[c.terms], t=T.find(x=>x.id==='d1')||T[0]; let b=null;
+  c.mats.forEach((m,mi)=>{ if(m.na) return; for(const qk of c.q){ if(m.pr[qk]==null) continue; const p=price(c,m,qk,0,t,1); if(p&&(!b||p.total<b.v)) b={v:p.total,mi,qk}; } });
+  if(!b){ const mi=c.mats.findIndex(m=>!m.na), qk=c.q.find(k=>c.mats[mi]&&c.mats[mi].pr[k]!=null); if(mi<0||!qk) return; b={mi,qk}; }
+  S.f={mats:new Set([b.mi]),q:new Set([b.qk]),lam:new Set(),terms:new Set()}; S.termsOn=true; S.sel=null;
 }
 function infoBlock(){
   const L=[['doc','Інструкція по оформленню замовлення'],['printer','Якість друку'],['layers','Матеріали'],['chat','Ваш відгук'],['clock','Терміни друку'],['width','Ширина матеріалів та друку'],['tag','Зразки матеріалів з друком'],['warn','Знайшли помилку?']];
-  return `<div class="card"><div class="info">${L.map(([i,t])=>`<a data-info="${t}">${I[i]}<span>${t}</span></a>`).join('')}</div></div>`;
+  return `<div class="card"><div class="card-h"><h2>Довідка</h2></div><div class="info">${L.map(([i,t])=>`<a data-info="${t}">${I[i]}<span>${t}</span></a>`).join('')}</div></div>`;
 }
 function renderCustom(){
-  app.innerHTML=crumbs('Індивідуальне замовлення')+`<div class="card title-card"><h1>Індивідуальне замовлення</h1></div>
+  app.innerHTML=crumbs('Індивідуальне замовлення')+`<div class="p-head" style="grid-template-columns:minmax(0,1fr)"><h1>Індивідуальне замовлення</h1></div>
    <div class="card"><p style="margin-top:0;color:var(--muted)">Опишіть завдання — менеджер прорахує комплексне або нестандартне замовлення.</p>
    <div class="card-h"><h2>Форма замовлення</h2></div>
    <div class="form"><div><div class="lbl">Ім'я</div><input class="inp" id="cuN" value="${esc(AUTH?ME.name:'')}" autocomplete="name"></div><div><div class="lbl">Телефон</div><input class="inp" id="cuP" type="tel" value="${esc(AUTH?ME.phone:'')}" autocomplete="tel"></div>
@@ -84,18 +168,20 @@ function renderCustom(){
 function renderProduct(){
   const c=curCat();
   // порядок: розмір → фільтр (матеріал, якість) → опції → комплекти → таблиця цін; праворуч закріплено підсумок
-  let h=crumbs(c.n)+`<div class="card title-card"><h1>${c.n}</h1></div>`+infoBlock()+`<div class="cols prod"><div>`;
+  const ph=PH[S.cat];
+  let h=crumbs(c.n)+`<div class="p-head"${ph?'':' style="grid-template-columns:minmax(0,1fr)"'}><div><h1>${c.n}</h1><p>${esc(c.d||'')}</p></div>${ph?`<img src="${ph[0]}" alt="${ph[1]}">`:''}</div><div class="cols prod"><div>`;
   if(c.vids) h+=`<div class="card"><div class="card-h"><h2>Вид</h2></div><div class="vids">${c.vids.map((v,i)=>`<div class="vid ${i===S.vid?'on':''}" data-vid="${i}">${VIDS[v.ico]}${v.n}</div>`).join('')}</div></div>`;
   h+=`<div class="card" id="sizeCard"></div><div class="card" id="filterCard"></div>`;
   if(c.opts.length) h+=`<div class="card" id="optCard"></div>`;
-  if(c.kind!=='stand') h+=`<div class="card"><div class="kits"><h2>Комплектів</h2><div class="stepper"><button data-k="-1">−</button><input id="kits" type="number" min="1" value="${S.kits}"><button data-k="1">+</button></div><small>Замовлень з однаковими параметрами, але <b>різними макетами</b></small></div></div>`;
+  if(c.kind!=='stand') h+=`<div class="card"><div class="kits"><h2>Комплектів</h2><div class="stepper"><button data-k="-1">−</button><input id="kits" type="number" min="1" value="${S.kits}"><button data-k="1">+</button></div><small>Однакові вироби, але <b>з різними макетами</b>. Напр., 3 банери з різним зображенням — 3 комплекти</small></div></div>`;
   h+=`<div class="card price" id="priceCard"></div>
-      <p class="foot-note">* кінцева вартість виробу може бути змінена після оформлення замовлення у випадку незручного розміру для комплектування</p>
-    </div><aside class="sticky"><div class="card" id="sideCard"></div></aside></div>`;
+      <p class="foot-note">* кінцева вартість виробу може бути змінена після оформлення замовлення у випадку незручного розміру для комплектування</p>`+infoBlock()+`
+    </div><aside class="sticky"><div class="card" id="sideCard"></div></aside></div><div class="mbar" id="mbar"></div>`;
   app.innerHTML=h;
   renderSize(); renderOpts(); renderFilter(); renderPrice();
 }
 /* ---------- закріплений підсумок: що замовляють і скільки коштує ---------- */
+const sideHas=()=>{ const k=sideKey(); if(!k) return false; const [mi,qk,li,tid,tir]=k.split('|'), c=curCat(); return !!price(c,c.mats[+mi],qk,+li,TERMS[c.terms].find(x=>x.id===tid),+tir); };
 function sideKey(){
   const c=curCat(), g=priceGroups(); if(!g||!g.length) return null;
   const terms=TERMS[c.terms]; let k=S.sel&&S.sel.split('|');
@@ -117,34 +203,36 @@ function sideBreak(p,m,qk){
   return rows.length?`<details class="side-br"><summary>З чого складається ціна</summary><table>${rows.map(([n,v])=>`<tr><td>${n}</td><td>${v<0?'−':''}${fmt(Math.abs(v))}</td></tr>`).join('')}</table></details>`:'';
 }
 function renderSide(){
-  const box=$('#sideCard'); if(!box) return; const c=curCat(), key=sideKey();
+  const box=$('#sideCard'); if(!box) return; const c=curCat(), key=sideKey(), mb=$('#mbar'); mb.innerHTML='';
   const sz=c.kind==='stand'?`${c.vids[S.vid].n}, ${stdList()[S.std][0]} × ${stdList()[S.std][1]} мм`:curSizes().map(s=>`${fmt1(s.w*10)} × ${fmt1(s.h*10)} мм`).join('<br>')||'—';
   document.querySelectorAll('td.c.sel').forEach(x=>x.classList.remove('sel'));
   const head=`<div class="card-h"><h2>Ваше замовлення</h2></div>`, base=`<dt>Продукт</dt><dd>${c.n}${c.vids&&c.kind!=='stand'?' · '+c.vids[S.vid].n:''}</dd><dt>Розмір</dt><dd>${sz}</dd>`;
-  if(!key){ box.innerHTML=head+`<dl class="kv2 side-kv">${base}</dl><p class="muted" style="font-size:13px;margin:12px 0 0">Оберіть матеріал і якість друку у фільтрі — тут з’явиться ціна.</p>`; return; }
+  if(!key){ box.innerHTML=head+`<dl class="kv2 side-kv">${base}</dl><p class="muted" style="font-size:13px;margin:12px 0 0">Оберіть матеріал і якість друку — тут з’явиться ціна.</p>`; return; }
   const [mi,qk,li,tid,tir]=key.split('|'), m=c.mats[+mi], t=TERMS[c.terms].find(x=>x.id===tid), p=price(c,m,qk,+li,t,+tir);
   const cell=document.querySelector(`td.c[data-g="${key}"]`); if(cell) cell.classList.add('sel');
   box.innerHTML=head+`<dl class="kv2 side-kv">${base}<dt>Матеріал</dt><dd>${m.n}${c.lam&&+li>0?' + ламінація '+c.lam[+li].n.toLowerCase():''}</dd><dt>Друк</dt><dd>${plain(Q[qk].n)}</dd>
     <dt>Опції</dt><dd>${p&&p.o.lines.length?p.o.lines.map(l=>l[0]).join('<br>'):'—'}</dd>${S.kits>1?`<dt>Комплектів</dt><dd>${S.kits}</dd>`:''}<dt>Готовність</dt><dd>${t.n}${t.s?' '+t.s:''}, ${ready(t).txt.replace('на ','')}</dd></dl>
    <div class="side-tir"><span>Тираж, шт</span><div class="stepper"><button data-st="-1" aria-label="Менше">−</button><input id="sideTir" type="number" min="1" value="${tir}"><button data-st="1" aria-label="Більше">+</button></div></div>
    ${p?`${sideBreak(p,m,qk)}<div class="side-sum"><span>До сплати</span><b>${fmt(p.total)} грн</b><small>${fmt(p.per)} грн за штуку</small></div><button class="btn pri" data-side-order="${key}" style="width:100%;height:46px">Оформити замовлення</button>`
-     :`<p class="muted" style="font-size:13px">Для цього розміру й матеріалу ціни немає — оберіть інший матеріал або розмір.</p>`}
-   <p class="muted" style="font-size:12px;margin:10px 0 0">Іншу комбінацію можна вибрати кліком по ціні в таблиці.</p>`;
+     :`<p class="muted" style="font-size:13px">З такими параметрами цей матеріал не друкуємо. Змініть матеріал, якість або опції.</p><button class="btn" data-fix style="width:100%">Підібрати доступний варіант</button>`}
+   <p class="muted" style="font-size:12px;margin:10px 0 0">Без вартості доставки. Макет можна завантажити на наступному кроці.</p>`;
+  if(p) mb.innerHTML=`<div><b>${fmt(p.total)} грн</b><span>${tir} шт · ${ready(t).txt.replace('на ','')}</span></div><button class="btn pri" data-side-order="${key}">Оформити</button>`;
 }
 
 function renderSize(){
   const c=curCat(), list=stdList();
-  const stdOpts=list.map((s,i)=>`<option value="${i}" ${i===S.std?'selected':''}>${s[0]} × ${s[1]} мм${c.kind==='stand'?` (${fmt(s[2])} грн)${s[3]?' — '+s[3]:''}`:(s[2]?` (${s[2]})`:'')}</option>`).join('');
-  let left=`<div class="lbl">Оберіть стандартний:</div><select class="sel" id="stdSel">${stdOpts}</select>`;
+  const own=hasOwnSize();
+  const std=`<div class="szs">${list.map((z,i)=>{ const nm=c.kind==='stand'?z[3]:z[2]; return `<button class="sz ${!own&&i===S.std?'on':''}" data-std="${i}"><b>${esc(nm||z[0]+' × '+z[1]+' мм')}</b>${nm?z[0]+' × '+z[1]+' мм':fmt1(z[0]*z[1]/1e6)+' м²'}</button>`; }).join('')}</div>`;
+  let left='';
   if(c.kind==='stand'){
-    left+=`<div class="stand-modes">${['Конструкція + друк банера','Друк банера без конструкції','Конструкція без друку'].map((t,i)=>`<label class="radio"><input type="radio" name="sm" value="${i}" ${i===S.standMode?'checked':''}>${t}</label>`).join('')}</div>`;
+    left+=std+`<div class="stand-modes">${['Конструкція + друк банера','Друк банера без конструкції','Конструкція без друку'].map((t,i)=>`<label class="radio"><input type="radio" name="sm" value="${i}" ${i===S.standMode?'checked':''}>${t}</label>`).join('')}</div>`;
   } else {
     const rows=S.sizes.length?S.sizes:[{w:'',h:''}];
-    left+=`<div class="lbl" style="margin-top:16px">Введіть свій:</div>`+rows.map((r,i)=>`
-      <div class="own" data-i="${i}"><input class="inp" data-k="w" placeholder="Ширина, мм" type="number" min="0" value="${r.w}" aria-label="Ширина, мм"><span class="x">×</span><input class="inp" data-k="h" placeholder="Висота, мм" type="number" min="0" value="${r.h}" aria-label="Висота, мм">
-      <span class="unit">мм</span>
-      ${i>0?`<button class="rm" data-rm="${i}" title="Видалити">×</button>`:'<span></span>'}</div>`).join('')+
-      `<button class="btn" id="addSize" style="margin-top:8px">Додати ще один розмір</button>`+
+    const d=list[S.std]||['',''];
+    left+=rows.map((r,i)=>`
+      <div class="own" data-i="${i}"><label>Ширина, мм<input class="inp" data-k="w" placeholder="${i?'':d[0]}" type="number" inputmode="numeric" min="0" value="${r.w}"></label><span class="x">×</span><label>Висота, мм<input class="inp" data-k="h" placeholder="${i?'':d[1]}" type="number" inputmode="numeric" min="0" value="${r.h}"></label>
+      ${i>0?`<button class="rm" data-rm="${i}" title="Видалити" aria-label="Видалити розмір">×</button>`:'<span></span>'}</div>`).join('')+
+      `<button class="ghost" id="addSize" style="padding-left:0">Додати ще один розмір</button><div class="sub-h" style="margin-top:16px">Або готовий формат</div>`+std+
       (c.fixed?`<p class="muted" style="font-size:13px;margin:12px 0 0">Стандартні формати — за фіксованою ціною за штуку. Свій розмір рахується за площею.</p>`:'');
   }
   $('#sizeCard').innerHTML=`<div class="card-h"><h2>Розмір</h2></div><div class="size-grid"><div>${left}</div><div><div class="pv-h">Вигляд готового виробу</div><div class="pv" id="pv"></div></div></div>`;
@@ -161,21 +249,19 @@ function partsInfo(c){ const s=curSizes()[0]; if(!s) return ''; const x=splitOf(
 function renderPreview(){
   const c=curCat(), sizes=curSizes(), o=S.opts; const pv=$('#pv'); if(!pv) return;
   if(!sizes.length){ pv.innerHTML='<span style="color:var(--muted)">Вкажіть розмір</span>'; return; }
-  const show=sizes.slice(0,4), box=show.length>1?150:230;
+  const show=sizes.slice(0,4), one=show.length===1, box=one?300:150;
   const pc=S.cat==='banner'?OPT.pocket.c[o.pocket||0]:null, wrap=S.cat==='canvas'&&S.vid===0?OPT.wrap.c[o.wrap||0]:null;
   pv.innerHTML=show.map((s,si)=>{
-    const k=box/Math.max(s.w,s.h), w=Math.max(24,s.w*k), h=Math.max(24,s.h*k), pad=16, gid='pvg'+si, ts=techSizes([s])[0];
+    const big=Math.max(s.w,s.h)>=90, rh=big?175:15, k=one?Math.min(box/Math.max(s.h,rh),box*1.15/(s.w+rh*.4)):box/Math.max(s.w,s.h), w=Math.max(24,s.w*k), h=Math.max(24,s.h*k), pad=16, gid='pvg'+si, ts=techSizes([s])[0];
     const band=wrap?Math.max(7,4*k):0, X=pad+band, Y=pad+band; // поле загину холста
     // стандартне зображення-приклад з водяним знаком
-    let g=`<defs><linearGradient id="${gid}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7dd3fc"/><stop offset=".55" stop-color="#a78bfa"/><stop offset="1" stop-color="#f9a8d4"/></linearGradient>
-      <clipPath id="${gid}c"><rect x="${X-band}" y="${Y-band}" width="${w+2*band}" height="${h+2*band}"/></clipPath></defs>`;
-    const img=`<g clip-path="url(#${gid}c)"><rect x="${X-band}" y="${Y-band}" width="${w+2*band}" height="${h+2*band}" fill="url(#${gid})"/><circle cx="${X+w*.72}" cy="${Y+h*.3}" r="${Math.min(w,h)*.12}" fill="#fff" fill-opacity=".7"/>
-      <path d="M${X-band} ${Y+h+band}L${X+w*.32} ${Y+h*.5}L${X+w*.55} ${Y+h*.75}L${X+w*.78} ${Y+h*.45}L${X+w+band} ${Y+h+band}z" fill="#4c1d95" fill-opacity=".35"/></g>`;
-    if(wrap&&!wrap.print) g+=`<rect x="${X-band}" y="${Y-band}" width="${w+2*band}" height="${h+2*band}" fill="var(--card)" stroke="var(--ink)" stroke-opacity=".3"/><g clip-path="url(#${gid}c)"><rect x="${X}" y="${Y}" width="${w}" height="${h}" fill="url(#${gid})"/></g>`;
+    let g=`<defs><clipPath id="${gid}c"><rect x="${X-band}" y="${Y-band}" width="${w+2*band}" height="${h+2*band}"/></clipPath></defs>`;
+    const img=`<g clip-path="url(#${gid}c)"><image href="img/sample.webp" x="${X-band}" y="${Y-band}" width="${w+2*band}" height="${h+2*band}" preserveAspectRatio="xMidYMid slice"/></g>`;
+    if(wrap&&!wrap.print) g+=`<rect x="${X-band}" y="${Y-band}" width="${w+2*band}" height="${h+2*band}" fill="var(--card)" stroke="var(--ink)" stroke-opacity=".3"/><image href="img/sample.webp" x="${X}" y="${Y}" width="${w}" height="${h}" preserveAspectRatio="xMidYMid slice"/>`;
     else g+=img;
     if(wrap) g+=`<rect x="${X}" y="${Y}" width="${w}" height="${h}" fill="none" stroke="#fff" stroke-dasharray="4 3"/>`;
     g+=`<rect x="${X-band}" y="${Y-band}" width="${w+2*band}" height="${h+2*band}" rx="1" fill="none" stroke="var(--ink)" stroke-opacity=".35"/>`;
-    g+=`<text x="${X+w/2}" y="${Y+h/2}" transform="rotate(-28 ${X+w/2} ${Y+h/2})" text-anchor="middle" dominant-baseline="middle" font-size="${Math.max(9,Math.min(w,h)/5)}" font-weight="700" letter-spacing="2" fill="#fff" fill-opacity=".7">ПРИКЛАД</text>`;
+    g+=`<text x="${X+w/2}" y="${Y+h/2}" transform="rotate(-28 ${X+w/2} ${Y+h/2})" text-anchor="middle" dominant-baseline="middle" font-size="${Math.max(8,Math.min(w,h)/9)}" font-weight="600" letter-spacing="1" fill="#fff" fill-opacity=".75">ПРИКЛАД</text>`;
     if(c.kind==='stand'){ const v=c.vids[S.vid].ico;
       if(v==='x') g+=`<path d="M${X} ${Y}L${X-8} ${Y+h+14}M${X+w} ${Y}L${X+w+8} ${Y+h+14}" stroke="var(--muted)"/>`;
       if(v==='roll') g+=`<rect x="${X-4}" y="${Y+h}" width="${w+8}" height="6" rx="2" fill="var(--muted)"/>`;
@@ -196,11 +282,11 @@ function renderPreview(){
         else { if(p==='trbl'||p.includes('t')) line(nW,t=>P(t,0)); if(p==='trbl'||p.includes('b')) line(nW,t=>P(t,1)); if(p==='trbl'||p.includes('l')) line(nH,t=>P(0,t)); if(p==='trbl'||p.includes('r')) line(nH,t=>P(1,t)); }
         g+=pts.map(([x,y])=>`<circle cx="${x}" cy="${y}" r="2.4" fill="#fff" stroke="var(--ink)" stroke-opacity=".7"/>`).join(''); }
     }
-    const W2=w+2*X, H2=h+2*Y, tech=Math.abs(ts.w-s.w)>.01||Math.abs(ts.h-s.h)>.01;
-    return `<div style="text-align:center"><svg width="${W2}" height="${H2}" viewBox="0 0 ${W2} ${H2}" role="img" aria-label="Приклад виробу ${fmt1(s.w*10)} на ${fmt1(s.h*10)} мм">${g}</svg>
+    const rk=one?k:0, T=one?Math.max(0,rh*k-h-2*band):0, W2=w+2*X+(one?rh*.36*k:0), H2=h+2*Y+T, ref=one?(big?person(X+w+band+10,Y+h+band-175*k,k):phone(X+w+band+10,Y+h+band-15*k,k)):'', tech=Math.abs(ts.w-s.w)>.01||Math.abs(ts.h-s.h)>.01;
+    return `<div style="text-align:center"><svg width="${W2}" height="${H2}" viewBox="0 ${-T} ${W2} ${H2}" role="img" aria-label="Приклад виробу ${fmt1(s.w*10)} на ${fmt1(s.h*10)} мм">${g}${ref}</svg>
       <div style="font-size:13px">${fmt1(s.w*10)} × ${fmt1(s.h*10)} мм <b>(${fmt1(s.w*s.h/1e4)} м²)</b>${tech?`<br><span class="muted">з припусками ${fmt1(ts.w*10)} × ${fmt1(ts.h*10)} мм</span>`:''}${sp?`<br><span style="color:var(--bad)">друк частинами: ${sp.n} шт, ${c.big==='weld'?'спайка':'нахльост'} ${sp.ov*10} мм</span>`:''}</div></div>`;
   }).join('')+(sizes.length>4?`<div style="color:var(--muted)">+ ще ${sizes.length-4}</div>`:'')+
-  `<div class="pv-note">Зображення — приклад. Пропорції, кишені, люверси й шви — за вашими параметрами.</div>`;
+  `<div class="pv-note">Зображення — приклад. Поруч людина 175 см або телефон для порівняння.</div>`;
 }
 
 function optHint(def,ch){
@@ -258,13 +344,14 @@ function renderFilter(){
   const qAvail=k=>!ecoNo(k)&&(selMats.length?selMats:c.mats.filter(m=>!m.na)).some(m=>m.pr[k]!=null);
   const lamNo=m=>S.cat==='banner'&&/ламінован/i.test(m.n)&&((S.opts.pocket||0)>0||(isBigItem()&&(S.opts.big||0)===0));
   const filmNo=m=>S.cat==='film'&&((m.noLam&&S.opts.lamF>0)||(m.noPlot&&S.opts.cut>=2));
-  const mAvail=m=>!m.na&&!lamNo(m)&&!filmNo(m)&&(!f.q.size||[...f.q].some(k=>m.pr[k]!=null));
-  const qLab=(c.qLabel||'Якість друку');
-  let h=`<div class="card-h"><h2>Фільтр (вибір, порівняння)</h2><button class="ghost" id="fReset">Скинути</button></div>`;
-  if(c.mats.length>1) h+=`<div class="frow"><div class="fname ${f.mats.size&&f.mats.size===c.mats.filter(m=>!m.na).length?'on':''}" data-all="mats">${f.mats.size?'Обрати всі<br>матеріали':'Матеріал'}</div><div class="fbtns">${c.mats.map((m,i)=>`<button class="fb ${f.mats.has(i)?'on':''} ${mAvail(m)?'':'dis'}" data-f="mats" data-v="${i}" data-tip="${esc(m.t)}${m.na?'\nНемає в наявності':''}${lamNo(m)?'\nЛамінований банер не зварюється: недоступний з кишенями та швами':''}">${m.n}${m.na?'<span class="na">немає в наявності</span>':lamNo(m)?'<span class="na">не для швів і кишень</span>':filmNo(m)?'<span class="na">без ламінації й плотера</span>':''}</button>`).join('')}</div></div>`;
-  if(c.lam) h+=`<div class="frow"><div class="fname" data-all="lam">Ламінація</div><div class="fbtns">${c.lam.map((l,i)=>`<button class="fb ${f.lam.has(i)?'on':''}" data-f="lam" data-v="${i}" data-tip="${esc(l.t)}">${l.n}</button>`).join('')}</div></div>`;
-  h+=`<div class="frow"><div class="fname" data-all="q">${f.q.size?'Обрати всі<br>типи друку':qLab}</div><div class="fbtns">${c.q.map(k=>`<button class="fb ${f.q.has(k)?'on':''} ${qAvail(k)?'':'dis'}" data-f="q" data-v="${k}" data-tip="${esc(Q[k].t)}">${Q[k].n}</button>`).join('')}</div></div>`;
-  if(S.termsOn) h+=`<div class="frow"><div class="fname ${f.terms.size?'':'on'}" data-all="terms">Термін друку</div><div class="fbtns">${TERMS[c.terms].map(t=>`<button class="fb ${f.terms.has(t.id)?'on':''}" data-f="terms" data-v="${t.id}" data-tip="${'Друк за '+(t.s||t.n)}">${t.n}${t.s?`<small>${t.s}</small>`:''}</button>`).join('')}</div></div>`;
+  const mAvail=m=>!m.na&&!lamNo(m)&&!filmNo(m)&&(!S.cmp||!f.q.size||[...f.q].some(k=>m.pr[k]!=null));
+  const mMin=m=>{ const v=c.q.map(k=>m.pr[k]).filter(x=>x>0); return v.length?`від ${fmt1(Math.min(...v))} грн/м²`:''; };
+  let h=`<div class="card-h"><h2>Матеріал і друк</h2>${c.mats.length>1||c.q.length>1?`<label class="cmp"><input type="checkbox" id="cmp" ${S.cmp?'checked':''}>Порівняти кілька</label>`:''}</div>
+   <div class="sub-h" style="margin-top:0"><span>Матеріал</span><a data-info="Матеріали">Про матеріали</a></div>
+   <div class="mats">${c.mats.map((m,i)=>({m,i})).sort((a,b)=>(a.m.na||0)-(b.m.na||0)).map(({m,i})=>`<button class="fb mat ${f.mats.has(i)?'on':''} ${mAvail(m)?'':'dis'}" data-f="mats" data-v="${i}" aria-pressed="${f.mats.has(i)}" ${mAvail(m)?'':'aria-disabled="true"'}><b>${esc(m.n)}</b>${m.na?'<span class="na">немає в наявності</span>':lamNo(m)?'<span class="na">не для швів і кишень</span>':filmNo(m)?'<span class="na">без ламінації й плотера</span>':`<small>${mMin(m)}</small>`}</button>`).join('')}</div>`;
+  if(c.lam) h+=`<div class="sub-h">Ламінація</div><div class="qs">${c.lam.map((l,i)=>`<button class="fb qb ${f.lam.has(i)?'on':''}" data-f="lam" data-v="${i}" aria-pressed="${f.lam.has(i)}"><b>${l.n}</b></button>`).join('')}</div>`;
+  h+=`<div class="sub-h"><span>${c.qLabel||'Якість друку'}</span><a data-info="Якість друку">Чим відрізняються</a></div><div class="qs">${c.q.map(k=>{ const [a,...r]=Q[k].n.split('<br>'), one=selMats.length===1&&selMats[0]&&selMats[0].pr[k]; return `<button class="fb qb ${f.q.has(k)?'on':''} ${qAvail(k)?'':'dis'}" data-f="q" data-v="${k}" aria-pressed="${f.q.has(k)}" ${qAvail(k)?'':'aria-disabled="true"'}><b>${a}</b><small>${r.join(' ')}${one&&qAvail(k)?`${r.length?' · ':''}${fmt1(one)} грн/м²`:''}</small></button>`; }).join('')}</div>`;
+  if(S.termsOn&&TERMS[c.terms].length>1) h+=`<div class="sub-h">Термін друку</div><div class="qs">${TERMS[c.terms].map(t=>`<button class="fb qb ${f.terms.has(t.id)?'on':''}" data-f="terms" data-v="${t.id}"><b>${t.n}</b>${t.s?`<small>${t.s}</small>`:''}</button>`).join('')}</div>`;
   $('#filterCard').innerHTML=h;
 }
 
@@ -288,10 +375,10 @@ function renderPrice(){
   let h=`<div class="ptbl-wrap"><table class="ptbl"><thead><tr>
     <th rowspan="2" style="width:22%">Матеріал</th><th rowspan="2" style="width:11%">${qLab}</th><th rowspan="2" style="width:14%">готовність</th>
     <th colspan="${S.tir.length}"><div class="tg">
-      <span style="margin-right:auto">Вартість без доставки${CFG.ccat&&CFG.ccat!=='retail'?` · ціни для категорії «${esc((CFG.ccats.find(x=>x.id===CFG.ccat)||{n:''}).n)}»`:''}</span>
-      <label class="tgl"><input type="checkbox" id="tPer" ${S.perUnit?'checked':''}><i></i>за екземпляр</label>
-      <button class="xls" id="xls" title="Завантажити налаштований прайс Excel">XLS</button></div>
-      <div style="text-align:right;margin-top:4px;font-weight:500">${S.perUnit?'За екземпляр':'За наклад'}</div></th></tr>
+      <span style="margin-right:auto;font-weight:600">Ціна для різного тиражу${CFG.ccat&&CFG.ccat!=='retail'?` · ціни для категорії «${esc((CFG.ccats.find(x=>x.id===CFG.ccat)||{n:''}).n)}»`:''}</span>
+      <label class="tgl"><input type="checkbox" id="tPer" ${S.perUnit?'checked':''}><i></i>за штуку</label>
+      <button class="xls" id="xls" title="Завантажити цей прайс для Excel">Завантажити</button></div>
+      </th></tr>
     <tr>${S.tir.map((t,i)=>`<th style="width:${(53/S.tir.length).toFixed(2)}%"><select class="tir" data-ti="${i}">${[...new Set([...CFG.tirageList,t])].sort((a,b)=>a-b).map(v=>`<option ${v===t?'selected':''}>${v}</option>`).join('')}</select></th>`).join('')}</tr></thead><tbody>`;
   const cols=3+S.tir.length;
   if(!groups) h+=`<tr><td colspan="${cols}" class="empty">${S.f.mats.size?'Для формування прайс-листа оберіть '+qLab:'Щоб сформувати прайс оберіть матеріал, '+qLab}</td></tr>`;
@@ -394,7 +481,10 @@ function renderDrawerCalc(){
    МАРШРУТИ І ПОДІЇ
    ===================================================================== */
 function go(id){ try{ history.pushState(null,'',id?'#'+id:location.pathname); }catch(e){} route(id); }
-function route(id){
+const setHH=()=>document.documentElement.style.setProperty('--hh',document.querySelector('header').offsetHeight+'px');
+window.addEventListener('resize',setHH);
+function route(id){ route0(id); setHH(); document.body.classList.toggle('home',!S.cat&&!C.page&&!VIEW); $('#nav').classList.remove('open'); }
+function route0(id){
   if(id==null) id=location.hash.slice(1);
   S.picked=null;
   VIEW=id==='products'?'products':'';
@@ -409,13 +499,14 @@ function route(id){
   if(S.cat!==id){
     S.sel=null; S.sideTir=0; S.cat=id; S.vid=0; S.std=0; S.sizes=[]; S.kits=1; S.opts={}; S.standMode=0; S.termsOn=false;
     S.f={mats:new Set(CATS[id].mats&&CATS[id].mats.length===1?[0]:[]),q:new Set(),lam:new Set(),terms:new Set()};
+    S.cmp=false; if(CATS[id].kind!=='form'){ S.vid=VI0(id); pickBest(); }
   }
   if(CATS[id].kind==='form') renderCustom(); else renderProduct();
   renderDrawer(); window.scrollTo(0,0);
 }
 window.addEventListener('hashchange',()=>route());
 window.addEventListener('popstate',()=>route());
-function refresh(opts){ S.picked=null; if(opts) renderOpts(); renderPreview(); renderPrice(); renderDrawer(); }
+function refresh(opts){ S.picked=null; const own=hasOwnSize(); document.querySelectorAll('.sz').forEach(b=>b.classList.toggle('on',!own&&+b.dataset.std===S.std)); if(opts){ renderOpts(); renderFilter(); } renderPreview(); renderPrice(); renderDrawer(); }
 
 document.addEventListener('click',e=>{
   const t=e.target;
@@ -423,8 +514,15 @@ document.addEventListener('click',e=>{
   const gl=t.closest('[data-go]'); if(gl){ e.preventDefault(); go(gl.dataset.go); return; }
   const ts=t.closest('[data-toast]'); if(ts){ toast(ts.dataset.toast); return; }
   if(t.closest('[data-dclose]')||t.closest('#demoBtn')){ $('#drawer').classList.toggle('on'); renderDrawer(); return; }
+  if(t.closest('#burger')){ const o=$('#nav').classList.toggle('open'); $('#burger').setAttribute('aria-expanded',o); return; }
   if(!app.contains(t)) return;
-  const vid=t.closest('.vid'); if(vid){ S.vid=+vid.dataset.vid; S.std=0; S.opts={}; renderProduct(); renderDrawer(); return; }
+  const hq=t.closest('[data-hq]'); if(hq){ HQ.cat=hq.dataset.hq; document.querySelectorAll('[data-hq]').forEach(b=>b.classList.toggle('on',b===hq)); hqPrice(); return; }
+  if(t.closest('[data-hqgo]')){ if(HQ.w>0&&HQ.h>0) openAt(HQ.cat,HQ.w,HQ.h,HQ.n); else go(HQ.cat); return; }
+  const sh=t.closest('[data-shelf]'); if(sh){ e.preventDefault(); const [a,b,c2]=sh.dataset.shelf.split('|'); openAt(a,+b,+c2); return; }
+  const jp=t.closest('[data-jump]'); if(jp){ document.getElementById('p-'+jp.dataset.jump).scrollIntoView({behavior:'smooth'}); return; }
+  const stz=t.closest('[data-std]'); if(stz){ S.std=+stz.dataset.std; S.sizes=[]; renderSize(); refresh(true); return; }
+  if(t.closest('[data-fix]')){ pickBest(); if(!S.f.mats.size||!sideHas()){ S.opts={}; pickBest(); } refresh(true); return; }
+  const vid=t.closest('.vid'); if(vid){ S.vid=+vid.dataset.vid; S.opts={}; if(curCat().kind==='stand') S.std=0; renderProduct(); renderDrawer(); return; }
   const inf=t.closest('[data-info]'); if(inf){ openInfo(inf.dataset.info); return; }
   if(t.id==='addSize'){ if(!S.sizes.length) S.sizes=[{w:'',h:''}]; S.sizes.push({w:'',h:''}); renderSize(); return; }
   const rm=t.closest('[data-rm]'); if(rm){ S.sizes.splice(+rm.dataset.rm,1); renderSize(); refresh(true); return; }
@@ -433,8 +531,9 @@ document.addEventListener('click',e=>{
   const chip=t.closest('.chip[data-o]'); if(chip){ S.opts[chip.dataset.o]=+chip.dataset.v; refresh(true); return; }
   const fb=t.closest('.fb'); if(fb){ if(fb.classList.contains('dis')) return;
     const set=S.f[fb.dataset.f]; let v=fb.dataset.v; if(fb.dataset.f==='mats'||fb.dataset.f==='lam') v=+v;
-    set.has(v)?set.delete(v):set.add(v);
-    const c=curCat(); for(const k of [...S.f.q]) if(S.f.mats.size&&![...S.f.mats].some(i=>c.mats[i].pr[k]!=null)) S.f.q.delete(k);
+    const c=curCat(), one=!S.cmp&&fb.dataset.f!=='terms';
+    if(one){ set.clear(); set.add(v); S.sel=null; } else set.has(v)?set.delete(v):set.add(v); for(const k of [...S.f.q]) if(S.f.mats.size&&![...S.f.mats].some(i=>c.mats[i].pr[k]!=null)) S.f.q.delete(k);
+    if(one&&!S.f.q.size&&S.f.mats.size){ const m=c.mats[[...S.f.mats][0]]; const k=c.q.find(k=>m.pr[k]!=null&&!(c.big==='weld'&&CFG.printMax&&CFG.printMax[k]&&isBigItem()))||c.q.find(k=>m.pr[k]!=null); if(k) S.f.q.add(k); }
     if(S.f.mats.size&&S.f.q.size) S.termsOn=true;
     S.picked=null; renderFilter(); renderPrice(); renderDrawer(); return; }
   const fa=t.closest('[data-all]'); if(fa){ const c=curCat(), k=fa.dataset.all;
@@ -445,7 +544,7 @@ document.addEventListener('click',e=>{
     if(S.f.mats.size&&S.f.q.size) S.termsOn=true;
     S.picked=null; renderFilter(); renderPrice(); renderDrawer(); return; }
   if(t.closest('#fReset')){ S.f={mats:new Set(curCat().mats.length===1?[0]:[]),q:new Set(),lam:new Set(),terms:new Set()}; S.termsOn=false; renderFilter(); renderPrice(); renderDrawer(); return; }
-  const pr=t.closest('[data-prod]'); if(pr){ const [cid,i,vi]=pr.dataset.prod.split('|'); go(cid); S.vid=+vi||0; S.std=+i; S.sizes=[]; renderProduct(); window.scrollTo(0,0); return; }
+  const pr=t.closest('[data-prod]'); if(pr){ const [cid,i,vi]=pr.dataset.prod.split('|'); const z=CATS[cid].kind==='stand'?null:CATS[cid].std[+i]; if(z){ openAt(cid,z[0],z[1]); return; } go(cid); S.vid=+vi||0; S.std=+i; S.sizes=[]; renderProduct(); window.scrollTo(0,0); return; }
   const shp=t.closest('[data-shape]'); if(shp){ S.plotLen.shape=shp.dataset.shape; refresh(true); return; }
   const cell=t.closest('td.c'); if(cell){ S.sel=cell.dataset.g; S.sideTir=+S.sel.split('|')[4]; renderSide(); return; }
   const so=t.closest('[data-side-order]'); if(so){ openOrder(so.dataset.sideOrder); return; }
@@ -454,12 +553,14 @@ document.addEventListener('click',e=>{
 });
 app.addEventListener('input',e=>{
   const t=e.target;
+  if(t.dataset.hqf){ const v=+t.value||0; HQ[t.dataset.hqf]=t.dataset.hqf==='n'?Math.max(1,Math.floor(v)):v; hqPrice(); return; }
   const own=t.closest('.own'); if(own&&t.dataset.k){ const i=+own.dataset.i; if(!S.sizes.length) S.sizes=[{w:'',h:''}]; S.sizes[i][t.dataset.k]=t.value; refresh(true); return; }
   if(t.id==='kits'){ S.kits=Math.max(1,Math.floor(+t.value)||1); refresh(); return; }
   if(t.dataset.pl){ S.plotLen[t.dataset.pl]=+t.value||0; refresh(); return; }
 });
 app.addEventListener('change',e=>{
   const t=e.target;
+  if(t.id==='cmp'){ S.cmp=t.checked; if(!S.cmp){ const g=priceGroups(), a=g&&g[0]; if(a){ S.f.mats=new Set([a.mi]); S.f.q=new Set([a.qk]); } else pickBest(); S.sel=null; } renderFilter(); renderPrice(); return; }
   if(t.id==='stdSel'){ S.std=+t.value; S.sizes=[]; renderSize(); refresh(true); return; }
   if(t.id==='sideTir'){ S.sideTir=Math.max(1,Math.floor(+t.value)||1); renderSide(); return; }
   if(t.dataset.rollw!=null){ S.opts.rollW=+t.value; refresh(true); return; }
@@ -631,11 +732,14 @@ function addMsg(m){ MSGS.unshift({id:Math.max(0,...MSGS.map(x=>x.id))+1,d:new Da
 
 /* ---------- меню ---------- */
 function renderMenu(cur){
-  if(!AUTH){ $('#menu').innerHTML=`<a class="${cur===''?'on':''}" data-go="">${I.plus}Створити замовлення</a><a class="${cur==='login'?'on':''}" data-go="login">${I.user}Вхід</a>`; return; }
-  const items=[['plus','Створити замовлення','',''],['orders','Замовлення',ORDERS.filter(o=>!['done','cancel'].includes(o.st)).length,'orders'],
-    ['cart','Доставки','','deliveries'],['fin','Фінанси',fmt(balance()),'finance'],['msg','Листування',unread()||'','messages'],
-    ['user','Профіль','№'+ME.id,'profile'],['gift','Бонуси',fmt(bonus()),'bonus'],['help','Підтримка','','support'],['exit','Вихід','','logout']];
-  $('#menu').innerHTML=items.map(([i,n,c,r])=>`<a class="${r===cur?'on':''}" ${r==='logout'?'data-act="logout"':`data-go="${r}"`}>${c!==''?`<span class="cnt">${c}</span>`:''}${I[i]}${n}</a>`).join('');
+  const h=location.hash.slice(1), L=[...homeCats().map(id=>[id,CATS[id].n]),['products','Ціни й розміри']];
+  $('#nav').innerHTML=L.map(([id,n])=>`<a data-go="${id}" href="#${id}" class="${h===id?'on':''}">${esc(n)}</a>`).join('')+'<a class="ph-m" href="tel:0800000000">0 800 00-00-00</a>';
+  $('#hdrR').innerHTML=`<a class="ph" href="tel:0800000000">0 800 00-00-00</a>${AUTH?`<a class="btn" data-go="orders" href="#orders" aria-label="Мій кабінет">${I.user}<span>${esc(String(ME.name).split(' ')[0])}</span></a>`:`<a class="btn" data-go="login" href="#login" aria-label="Увійти">${I.user}<span>Увійти</span></a>`}<button class="burger" id="burger" aria-label="Меню" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>`;
+  if(!AUTH){ $('#menu').innerHTML=''; return; }
+  const items=[['orders','Замовлення',ORDERS.filter(o=>!['done','cancel'].includes(o.st)).length,'orders'],
+    ['cart','Доставки','','deliveries'],['fin','Фінанси',fmt(balance())+' грн','finance'],['msg','Листування',unread()||'','messages'],
+    ['user','Профіль','','profile'],['gift','Бонуси',fmt(bonus()),'bonus'],['help','Підтримка','','support'],['exit','Вийти','','logout']];
+  $('#menu').innerHTML=items.map(([i,n,c,r])=>`<a class="${r===cur?'on':''} ${r==='logout'?'out':''}" ${r==='logout'?'data-act="logout"':`data-go="${r}"`}>${c!==''?`<span class="cnt">${c}</span>`:''}${I[i]}${n}</a>`).join('');
 }
 
 /* ---------- Замовлення ---------- */
@@ -727,7 +831,7 @@ function pCheckout(){
   const bal=balance(), bonMax=Math.round(Math.min(bonus(),d.sum*BONUS_RULES.maxPart/100)*100)/100, bonUse=k.bon?bonMax:0, total=d.sum-bonUse;
   if((k.pay==='bal'&&bal<total)||(PAY[k.pay].need==='np'&&k.deliv==='self')||(PAY[k.pay].need==='self'&&k.deliv!=='self')) k.pay='card';
   const kits=Array.from({length:d.kits},(_,i)=>i);
-  app.innerHTML=`<div class="crumbs"><a data-go="">Оформлення нового замовлення</a><span>/</span><a data-go="${d.catId}">${CATS[d.catId].n}</a><span>/</span>Оформлення</div>`+
+  app.innerHTML=`<div class="crumbs"><a data-go="">Головна</a><span>/</span><a data-go="${d.catId}">${CATS[d.catId].n}</a><span>/</span>Оформлення</div>`+
   pageH('Оформлення замовлення')+
   `<div class="cols"><div>
     <div class="card"><div class="card-h"><h2>1. Макет${d.kits>1?'и':''}</h2><a data-act="req">Вимоги до макета</a></div>
