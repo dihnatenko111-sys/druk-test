@@ -587,6 +587,10 @@ const FSTORE={
     const db=await this.open(); return new Promise((res,rej)=>{ const q=db.transaction('f').objectStore('f').get(id); q.onsuccess=()=>res(q.result||null); q.onerror=()=>rej(q.error); }); },
   async del(id){ if(!id) return; if(SRV.on){ fetch('api/files/'+id,{method:'DELETE'}).catch(()=>{}); return; } const db=await this.open(); return new Promise(res=>{ const t=db.transaction('f','readwrite'); t.objectStore('f').delete(id); t.oncomplete=res; t.onerror=res; }); },
 };
+// макет за посиланням (Google Drive, Dropbox тощо): лише http(s)
+function safeUrl(x){ x=String(x||'').trim(); if(!x||/\s/.test(x)) return ''; if(!/^[a-z][a-z0-9+.-]*:/i.test(x)) x='https://'+x; try{ const u=new URL(x); return /^https?:$/.test(u.protocol)&&/\.[a-z0-9-]{2,}$/i.test(u.hostname)?u.href:''; }catch(e){ return ''; } }
+const isLink=f=>!!(f&&f.url&&!f.fid);
+function linkFile(url){ const h=new URL(url).hostname.replace(/^www\./,''), n=[[/(drive|docs)\.google/,'Google Drive'],[/dropbox/,'Dropbox'],[/wetransfer|we\.tl/,'WeTransfer'],[/icloud/,'iCloud'],[/1drv|onedrive|sharepoint/,'OneDrive']].find(x=>x[0].test(h)); return {n:`Макет за посиланням (${n?n[1]:h})`,url,fid:null,size:0,st:'wait',at:new Date()}; }
 const fsize=b=>b<1048576?Math.max(1,Math.round(b/1024))+' КБ':(b/1048576).toFixed(b<1e8?1:0)+' МБ';
 // тестовий макет для демо-замовлень без файлу: картинка з номером і розміром у пропорціях виробу
 function sampleBlob(o,f){ const w=o.w||1000,h=o.h||1000,k=900/Math.max(w,h),W=Math.round(w*k),H=Math.round(h*k);

@@ -22,7 +22,7 @@ main a:not([class]):hover{text-decoration:underline;text-underline-offset:3px}
 header{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.93);-webkit-backdrop-filter:saturate(1.8) blur(20px);backdrop-filter:saturate(1.8) blur(20px);color:var(--ink);border-bottom:1px solid rgba(0,0,0,.08)}
 .top{margin:0 auto;padding-top:0;padding-bottom:0;height:60px;gap:28px;flex-wrap:nowrap}
 .logo{font:600 24px/1.12 var(--f);letter-spacing:-.022em;color:var(--ink);gap:10px;cursor:pointer;flex:none}
-.logo i,footer .logo i{width:26px;height:26px;border-radius:0;background:url(img/mark.svg?v=29) center/contain no-repeat}
+.logo i,footer .logo i{width:26px;height:26px;border-radius:0;background:url(img/mark.svg?v=30) center/contain no-repeat}
 .logo i::after{display:none}
 .logo .tld{color:var(--muted);font-weight:600;font-weight:500;margin-left:-10px}
 .nav{display:flex;justify-content:center;gap:4px;flex:1;min-width:0}
@@ -333,6 +333,18 @@ details[open]>:not(summary){animation:up .4s var(--ease)}
 .mbar{display:none}
 
 .sticky .btn.pri{height:auto!important;min-height:54px;padding-top:10px;padding-bottom:10px;font-size:16px;line-height:1.25}
+
+/* макет: файл або посилання */
+.mk{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1.1fr);gap:22px;align-items:center}
+.mk.many{grid-template-columns:minmax(0,1fr);gap:14px}
+.mk-or{color:var(--muted);font-size:15px;display:flex;align-items:center;gap:12px}
+.mk.many .mk-or::before,.mk.many .mk-or::after{content:"";flex:1;height:1px;background:var(--line)}
+.mk-l p{margin:8px 0 0;font-size:14px;line-height:1.45}
+.mk-l .lbl,.mk-in .lbl{display:block}
+.mk-e{color:var(--bad);font-size:14px;margin-top:6px}.mk-e:empty{display:none}
+.inp[aria-invalid=true]{border-color:var(--bad)}
+.mk-in{margin-top:14px}.mk-in>div:nth-child(2){display:flex;gap:8px}.mk-in .btn{flex:none}
+@media (max-width:700px){ .mk{grid-template-columns:minmax(0,1fr);gap:14px}.mk-or::before,.mk-or::after{content:"";flex:1;height:1px;background:var(--line)} }
 
 /* ---------- підвал ---------- */
 footer{margin:0;background:var(--soft);color:var(--muted);font-size:14px;border-top:1px solid var(--line)}

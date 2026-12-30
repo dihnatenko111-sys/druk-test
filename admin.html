@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>PrintTop — адмінка</title>
-<link rel="icon" href="img/favicon.svg?v=29" type="image/svg+xml">
+<link rel="icon" href="img/favicon.svg?v=30" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="app.css?v=29">
-<link rel="stylesheet" href="admin.css?v=29">
+<link rel="stylesheet" href="app.css?v=30">
+<link rel="stylesheet" href="admin.css?v=30">
 </head>
 <body>
 <header><div class="atop">
@@ -20,11 +20,11 @@
 
 <script>
 // нова версія сайту: браузер міг узяти сторінку з кешу — перевіряємо номер збірки й перезавантажуємо
-(function(){ var B='29'; if(B.indexOf('__')===0) return; fetch('version.txt?t='+Date.now(),{cache:'no-store'}).then(function(r){ return r.ok?r.text():''; }).then(function(v){ v=(v||'').trim(); var u=new URL(location.href);
+(function(){ var B='30'; if(B.indexOf('__')===0) return; fetch('version.txt?t='+Date.now(),{cache:'no-store'}).then(function(r){ return r.ok?r.text():''; }).then(function(v){ v=(v||'').trim(); var u=new URL(location.href);
   if(v&&v!==B&&u.searchParams.get('b')!==v){ u.searchParams.set('b',v); location.replace(u.toString()); } }).catch(function(){}); })();
 </script>
-<script src="shared.js?v=29"></script>
-<script src="viewer.js?v=29"></script>
+<script src="shared.js?v=30"></script>
+<script src="viewer.js?v=30"></script>
 <script>
 /* =====================================================================
    АДМІНКА + CRM. Тестові дані, в пам'яті сторінки.
@@ -163,7 +163,7 @@ function pDash(){
   const rem=(can('pay')||can('credit')||can('money'))?reminders():[];
   const pl=(n,a,b,c)=>{ const d=n%10, h=n%100; return d===1&&h!==11?a:d>1&&d<5&&(h<12||h>14)?b:c; };
   const hr=new Date().getHours(), late=work.filter(o=>dayKey(o.ready)<0).length, pq=prepQueue().length, mx=Math.max(1,...byStatus.map(x=>x[1].length)), bmx=Math.max(1,...buckets.map(b=>work.filter(b[1]).length));
-  let h=`<section class="ahero"><img src="img/macro.webp?v=29" alt=""><div><div class="d">${dstr(NOW)}, ${WD[NOW.getDay()]}</div><h1>${hr<5?'Доброї ночі':hr<12?'Доброго ранку':hr<18?'Доброго дня':'Доброго вечора'}, ${esc(ME().n.trim().split(' ')[0])}</h1><p>У роботі <b>${work.length}</b> ${pl(work.length,'замовлення','замовлення','замовлень')}, на перевірці <b>${pq}</b> ${pl(pq,'макет','макети','макетів')}${late?`, прострочено <b>${late}</b>`:''}.</p></div></section>`+
+  let h=`<section class="ahero"><img src="img/macro.webp?v=30" alt=""><div><div class="d">${dstr(NOW)}, ${WD[NOW.getDay()]}</div><h1>${hr<5?'Доброї ночі':hr<12?'Доброго ранку':hr<18?'Доброго дня':'Доброго вечора'}, ${esc(ME().n.trim().split(' ')[0])}</h1><p>У роботі <b>${work.length}</b> ${pl(work.length,'замовлення','замовлення','замовлень')}, на перевірці <b>${pq}</b> ${pl(pq,'макет','макети','макетів')}${late?`, прострочено <b>${late}</b>`:''}.</p></div></section>`+
   (rem.length?`<div class="card flush remind"><div class="bar"><b>Нагадування про оплату</b><span class="muted" style="font-size:13px">друк без оплати · ${fmt(rem.reduce((a,x)=>a+due(x.o),0))} грн</span></div><div class="tbl-wrap"><table class="tbl compact" style="min-width:560px"><thead><tr><th>Замовлення</th><th>Клієнт</th><th>Дата оплати</th><th class="r">Борг</th><th>Менеджер</th></tr></thead><tbody>
     ${rem.map(({o,d})=>`<tr class="row" data-go="order/${o.id}"><td><b>№${o.id}</b><small>${badge(o.st)}</small></td><td>${esc(cl(o.c).n)}<small>${cl(o.c).ph}</small></td><td>${dstr(o.credit.date)}<small>${remTxt(d)}</small></td><td class="r"><b style="color:var(--bad)">${fmt(due(o))}</b></td><td>${o.who?short(staffN(o.who)):'—'}</td></tr>`).join('')}</tbody></table></div></div>`:'')+
   `<div class="stats four">
@@ -415,6 +415,8 @@ function diskCard(o){
     ${pr&&can('production')&&['paid','print'].includes(o.st)&&!o.prIssue?`<button class="btn sm bad" data-act="prIssue" data-id="${o.id}">Повернути менеджеру з коментарем</button>`:''}</div>
    <p class="muted" style="font-size:12px;margin:10px 0 0">Агент сам створює папку і перейменовує файли. Змінений на ПК файл одразу замінює файл в адмінці, старий видаляється. Клієнт ці файли не бачить. У тестовій версії «Замінити файл» робить те саме, що зробить агент після зміни файлу на диску.</p></div>`;
 }
+// макет за посиланням: дизайнер відкриває його, перевіряє й прикріплює файл — у друк іде тільки файл на сервері
+const linkBtns=(o,f,i)=>{ const u=safeUrl(f.url); return `${u?`<a class="btn sm pri" href="${esc(u)}" target="_blank" rel="noopener noreferrer">Відкрити посилання</a>`:''}<label class="btn sm">Прикріпити файл<input type="file" hidden data-repl="${o.id}" data-i="${i}"></label>`; };
 function prepCard(o){
   const editable=['new','check','fix'].includes(o.st);
   const designers=STAFF.filter(s=>(roleOf(s.role)||{perms:[]}).perms.includes('prepress')&&s.role!=='owner');
@@ -426,7 +428,7 @@ function prepCard(o){
    ${o.rework?`<div class="alert info" style="background:var(--green-bg)"><b>Доопрацювання: ${fmt(o.rework)} грн</b>Додано до замовлення.</div>`:''}
    <div class="files">${o.files.map((f,i)=>`<div class="file" style="flex-wrap:wrap">${I.file}<span class="n"><a data-act="fView" data-id="${o.id}" data-v="${i}">${esc(f.n)}</a>${f.size?` <span class="muted" style="font-size:12px">${fsize(f.size)}</span>`:''}${f.at?` <span class="muted" style="font-size:12px">· ${ago(f.at)} тому</span>`:''}</span>
       <span class="badge b-${{ok:'green',wait:'amber',bad:'red',old:'gray'}[f.st]}">${{ok:'Перевірено',wait:'На перевірці',bad:'Повернено',old:'Замінено'}[f.st]}</span>
-      ${editable&&f.st==='wait'?`<span class="btns" style="width:100%;padding-left:28px"><button class="btn sm ok" data-act="fOk" data-id="${o.id}" data-v="${i}">Перевірено</button><button class="btn sm bad" data-act="fBad" data-id="${o.id}" data-v="${i}">Повернути на виправлення</button><button class="btn sm" data-act="fView" data-id="${o.id}" data-v="${i}">Переглянути</button><button class="btn sm" data-act="fDl" data-id="${o.id}" data-v="${i}">Завантажити</button></span>`:''}
+      ${editable&&f.st==='wait'?`<span class="btns" style="width:100%;padding-left:28px">${isLink(f)?`${linkBtns(o,f,i)}<button class="btn sm bad" data-act="fBad" data-id="${o.id}" data-v="${i}">Повернути на виправлення</button><small class="muted" style="width:100%">Завантажте файл за посиланням і прикріпіть його — після цього макет можна затвердити.</small>`:`<button class="btn sm ok" data-act="fOk" data-id="${o.id}" data-v="${i}">Перевірено</button><button class="btn sm bad" data-act="fBad" data-id="${o.id}" data-v="${i}">Повернути на виправлення</button><button class="btn sm" data-act="fView" data-id="${o.id}" data-v="${i}">Переглянути</button><button class="btn sm" data-act="fDl" data-id="${o.id}" data-v="${i}">Завантажити</button>`}</span>`:''}
       ${f.reason?`<span class="muted" style="width:100%;padding-left:28px;font-size:12.5px">Причина: ${esc(f.reason)}</span>`:''}</div>`).join('')||'<span class="muted">Макет ще не завантажено</span>'}</div>${o.st==='fix'?`<button class="btn sm" data-act="demoUp" data-id="${o.id}" style="border-style:dashed">Імітувати: клієнт завантажив новий макет</button>`:''}</div>`;
 }
 
@@ -446,7 +448,7 @@ function pPrepress(){
   <div class="card flush"><div class="bar"><b>Макети на перевірку</b><span class="muted" style="font-size:13px">найстаріші зверху</span></div><div class="tbl-wrap"><table class="tbl"><thead><tr><th>Чекає</th><th>Замовлення</th><th>Файл</th><th>Дизайнер · статус</th><th>Менеджер</th><th></th></tr></thead><tbody>
    ${q.map(({o,f,i})=>`<tr><td><b>${ago(f.at||o.d)}</b></td><td><a data-go="order/${o.id}">№${o.id}</a><small>${esc(cl(o.c).n)} · ${CATS[o.cat].n}, ${o.w}×${o.h} мм, ${qName(o.qk)}</small></td><td><a data-act="fView" data-id="${o.id}" data-v="${i}">${esc(f.n)}</a></td>
      <td>${o.des?short(staffN(o.des)):'<span class="free">не призначено</span>'}<small>${rvBadge(o.rv)}</small></td><td>${o.who?short(staffN(o.who)):'<span class="free">вільне</span>'}</td>
-     <td class="r"><span class="btns" style="justify-content:flex-end"><button class="btn sm ok" data-act="fOk" data-id="${o.id}" data-v="${i}">Перевірено</button><button class="btn sm bad" data-act="fBad" data-id="${o.id}" data-v="${i}">Повернути</button></span></td></tr>`).join('')||'<tr><td colspan="6" class="none">Черга порожня</td></tr>'}</tbody></table></div></div>
+     <td class="r"><span class="btns" style="justify-content:flex-end">${isLink(f)?linkBtns(o,f,i):`<button class="btn sm ok" data-act="fOk" data-id="${o.id}" data-v="${i}">Перевірено</button>`}<button class="btn sm bad" data-act="fBad" data-id="${o.id}" data-v="${i}">Повернути</button></span></td></tr>`).join('')||'<tr><td colspan="6" class="none">Черга порожня</td></tr>'}</tbody></table></div></div>
   <div class="card flush"><div class="bar"><b>Запити на доопрацювання</b><span class="muted" style="font-size:13px">треба виставити вартість</span></div><div class="tbl-wrap"><table class="tbl"><thead><tr><th>Замовлення</th><th>Що просить клієнт</th><th>Вартість, грн</th></tr></thead><tbody>
    ${rw.map(o=>`<tr><td><a data-go="order/${o.id}">№${o.id}</a><small>${esc(cl(o.c).n)}</small></td><td>${esc((o.thread.filter(m=>m.from==='Клієнт').at(-1)||{}).t||'—')}</td>
      <td>${can('rework')?`<span class="btns"><input class="ed" id="rwP${o.id}" type="number" min="0" style="width:100px"><button class="btn sm pri" data-act="rwSet" data-id="${o.id}">Виставити</button></span>`:'<span class="muted">менеджер або дизайнер</span>'}</td></tr>`).join('')||'<tr><td colspan="3" class="none">Немає запитів</td></tr>'}</tbody></table></div></div>`;
@@ -1017,7 +1019,7 @@ document.addEventListener('click',e=>{
     case 'st': if(v==='cancel'){ modal(`<h3>Скасувати №${id}?</h3><p class="muted">Клієнт отримає повідомлення.${o.paid?` Оплачені ${fmt(o.paid)} грн повернуться на баланс клієнта.`:''}</p><button class="btn pri" data-act="doCancel" data-id="${id}">Так, скасувати</button>`); break; }
       setStatus(o,v); rr(); break;
     case 'doCancel': if(o.paid){ LEDGER.push({c:o.c,d:new Date(),t:`Повернення за скасоване №${o.id}`,s:o.paid}); o.paid=0; } setStatus(o,'cancel'); closeModal(); rr(); break;
-    case 'fOk': { closeModal(); const f=o.files[+v]; f.st='ok'; if(!o.des&&ME().role==='designer') o.des=meId; logO(o,`макет ${f.n} перевірено`);
+    case 'fOk': { closeModal(); const f=o.files[+v]; if(isLink(f)){ toast('Спочатку прикріпіть файл за посиланням'); break; } f.st='ok'; if(!o.des&&ME().role==='designer') o.des=meId; logO(o,`макет ${f.n} перевірено`);
       if(layoutsOk(o)){ if(o.st==='fix') o.st='check'; sendClient(o,'Препрес',`Макет для №${o.id} перевірено.`+(isPaid(o)?' Замовлення йде в друк.':' Замовлення піде в друк після оплати.')); o.rv='ok'; if((isPaid(o)||o.credit)&&o.st==='check') setStatus(o,'paid'); }
       rr(); break; }
     case 'fBad': badModal(o,id,v); break;
@@ -1069,7 +1071,8 @@ document.addEventListener('click',e=>{
       supClose(x,t); closeModal(); rr(); break; }
     case 'supClient': { const x=supFind(v), nid=Math.max(...CL.map(c=>c.id))+1; CL.push({id:nid,n:x.who,ph:x.ph||'—',em:'—',type:'person',co:'',cat:CFG.ccats[0].id,level:CFG.levels[0].id,since:new Date(),pass:'k'+Math.random().toString(36).slice(2,8),by:meId});
       x.ref.c=nid; go('client/'+nid); break; }
-    case 'fView': { const f=o.files[+v]; if(!f) break; const i=+v, chk=can('prepress')&&f.st==='wait'&&['new','check','fix'].includes(o.st);
+    case 'fView': { const f=o.files[+v]; if(!f) break;
+      if(isLink(f)){ modal(`<h3>${esc(f.n)}</h3><p class="muted" style="overflow-wrap:anywhere">${esc(f.url)}</p><p>Завантажте файл за посиланням, перевірте й прикріпіть до замовлення №${o.id}.</p><div class="btns">${linkBtns(o,f,+v)}</div>`); break; } const i=+v, chk=can('prepress')&&f.st==='wait'&&['new','check','fix'].includes(o.st);
       openViewer(o,f,diskName(o,f,i),chk?`<button class="btn ok" data-act="fOk" data-id="${o.id}" data-v="${i}">Перевірено</button><button class="btn bad" data-act="vwBad" data-id="${o.id}" data-v="${i}">Повернути з зауваженнями</button>`:''); break; }
     case 'vwBad': badModal(o,id,v,((VW&&VW.chk.warn)||[]).join('. ')); break;
     case 'fDl': { const f=o.files[+v]; if(f) fileSave(o,f); break; }
@@ -1138,7 +1141,7 @@ document.addEventListener('change',e=>{
   if(d.f){ U[d.f]=t.value; rr(); return; }
   if(d.mv){ const o=ord(d.mv); moveProd(o,t.value); rr(); return; }
   if(d.repl&&t.files[0]){ const o=ord(d.repl), f=o.files[+d.i], file=t.files[0], who=can('production')&&!can('prepress')?'на ПК друкаря':'на ПК дизайнера';
-    FSTORE.put(file).then(fid=>{ const old=f.fid; f.fid=fid; f.size=file.size; f.ver=(f.ver||1)+1; f.at=new Date(); f.by=who; if(old) FSTORE.del(old);
+    const fromLink=isLink(f); FSTORE.put(file).then(fid=>{ if(fromLink){ f.fid=fid; f.n=file.name; f.size=file.size; f.at=new Date(); logO(o,`файл за посиланням клієнта прикріплено: ${file.name}`); closeModal(); persist(); rr(); return; } const old=f.fid; f.fid=fid; f.size=file.size; f.ver=(f.ver||1)+1; f.at=new Date(); f.by=who; if(old) FSTORE.del(old);
       logO(o,`файл ${diskName(o,f,+d.i)} змінено ${who} — замінено на сервері (версія ${f.ver}, стару видалено)`); persist(); rr(); }); return; }
   if(t.id==='fDf'){ U.df=t.value; rr(); return; }
   if(t.id==='fDt'){ U.dt=t.value; rr(); return; }
