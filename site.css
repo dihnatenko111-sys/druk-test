@@ -22,7 +22,7 @@ main a:not([class]):hover{text-decoration:underline;text-underline-offset:3px}
 header{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.82);-webkit-backdrop-filter:saturate(1.8) blur(20px);backdrop-filter:saturate(1.8) blur(20px);color:var(--ink);border-bottom:1px solid rgba(0,0,0,.08)}
 .top{margin:0 auto;padding-top:0;padding-bottom:0;height:60px;gap:28px;flex-wrap:nowrap}
 .logo{font:600 24px/1.12 var(--f);letter-spacing:-.022em;color:var(--ink);gap:10px;cursor:pointer;flex:none}
-.logo i,footer .logo i{width:26px;height:26px;border-radius:0;background:url(img/mark.svg?v=26) center/contain no-repeat}
+.logo i,footer .logo i{width:26px;height:26px;border-radius:0;background:url(img/mark.svg?v=27) center/contain no-repeat}
 .logo i::after{display:none}
 .logo .tld{color:var(--muted);font-weight:600;font-weight:500;margin-left:-10px}
 .nav{display:flex;justify-content:center;gap:4px;flex:1;min-width:0}
@@ -76,6 +76,7 @@ body.home main.wrap{padding-bottom:0}
 .hero{background:#e6e8ec;text-align:center;padding:72px 24px 0;overflow:hidden}
 .hero h1{font:600 clamp(42px,6.2vw,84px)/1.05 var(--f);letter-spacing:-.035em;margin:0 auto;animation:up 1s var(--ease) both}
 .hero p{font-size:clamp(18px,1.7vw,23px);line-height:1.4;color:#55555b;margin:20px auto 28px;max-width:52ch;text-wrap:balance;animation:up 1s .12s var(--ease) both}
+.hero h1,.hero p{position:relative;z-index:2}
 .hero .cta{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;position:relative;z-index:2;animation:up 1s .22s var(--ease) both}
 .hero .btn:not(.pri){background:transparent;border-color:var(--accent);color:var(--accent)}
 .hero .btn:not(.pri):hover{background:var(--accent);color:#fff}
