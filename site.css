@@ -22,7 +22,7 @@ main a:not([class]):hover{text-decoration:underline;text-underline-offset:3px}
 header{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.93);-webkit-backdrop-filter:saturate(1.8) blur(20px);backdrop-filter:saturate(1.8) blur(20px);color:var(--ink);border-bottom:1px solid rgba(0,0,0,.08)}
 .top{margin:0 auto;padding-top:0;padding-bottom:0;height:60px;gap:28px;flex-wrap:nowrap}
 .logo{font:600 24px/1.12 var(--f);letter-spacing:-.022em;color:var(--ink);gap:10px;cursor:pointer;flex:none}
-.logo i,footer .logo i{width:26px;height:26px;border-radius:0;background:url(img/mark.svg?v=28) center/contain no-repeat}
+.logo i,footer .logo i{width:26px;height:26px;border-radius:0;background:url(img/mark.svg?v=29) center/contain no-repeat}
 .logo i::after{display:none}
 .logo .tld{color:var(--muted);font-weight:600;font-weight:500;margin-left:-10px}
 .nav{display:flex;justify-content:center;gap:4px;flex:1;min-width:0}
