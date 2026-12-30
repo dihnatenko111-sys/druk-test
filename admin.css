@@ -108,8 +108,8 @@ header{position:sticky;top:0;z-index:30;background:var(--bar);-webkit-backdrop-f
 .atop{height:60px;padding:0 28px;flex-wrap:nowrap}
 .logo{color:var(--ink);font-weight:600;font-size:19px;letter-spacing:-.025em;gap:9px;white-space:nowrap}
 .logo i{width:26px;height:26px}
-.logo i:not(.img){background-image:url(img/mark.svg?v=30)}
-@media (prefers-color-scheme:dark){ :root:not([data-theme="light"]) .logo i:not(.img){background-image:url(img/mark-light.svg?v=30)} }
+.logo i:not(.img){background-image:url(img/mark.svg?v=31)}
+@media (prefers-color-scheme:dark){ :root:not([data-theme="light"]) .logo i:not(.img){background-image:url(img/mark-light.svg?v=31)} }
 .atop .logo small{font-size:15px;font-weight:400;color:var(--muted);text-transform:none;letter-spacing:-.01em;margin-left:-3px}
 .who{color:var(--muted);font-size:14px;gap:18px;flex-wrap:nowrap;white-space:nowrap}
 .who b{color:var(--ink);font-weight:600}

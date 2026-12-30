@@ -164,8 +164,8 @@ header{background:var(--head);color:var(--head-ink)}
 
 /* ---------- службова панель ---------- */
 .demo-btn{position:fixed;left:16px;bottom:16px;z-index:40;height:40px;border-radius:999px;border:1px dashed #d97706;background:var(--card);color:#b45309;padding:0 14px;font-weight:600;font-size:12px;cursor:pointer;box-shadow:var(--shadow)}
-.drawer{position:fixed;top:0;right:0;bottom:0;width:min(560px,100vw);background:var(--card);border-left:1px solid var(--line);z-index:70;transform:translateX(100%);transition:transform .2s;overflow:auto;padding:20px;box-shadow:-10px 0 30px rgba(0,0,0,.1)}
-.drawer.on{transform:none}
+.drawer{position:fixed;top:0;right:0;bottom:0;width:min(560px,100vw);background:var(--card);border-left:1px solid var(--line);z-index:70;transform:translateX(100%);transition:transform .2s;overflow:auto;padding:20px;visibility:hidden}
+.drawer.on{transform:none;visibility:visible;box-shadow:-10px 0 30px rgba(0,0,0,.1)}
 .drawer h3{margin:0 0 4px}.drawer p{color:var(--muted);font-size:12.5px;margin:0 0 14px}
 .dset{display:grid;grid-template-columns:1fr 110px;gap:8px 12px;align-items:center;font-size:13px;margin-bottom:16px}
 .dset input,.dset select{height:32px;border:1px solid var(--line);border-radius:8px;padding:0 8px;background:var(--soft);width:100%}
@@ -514,6 +514,6 @@ select option{background:var(--card);color:var(--ink)}
 .srv-note{position:fixed;left:50%;bottom:20px;transform:translate(-50%,20px);background:var(--ink);color:var(--card);padding:10px 16px;border-radius:10px;font-size:13.5px;max-width:min(560px,calc(100% - 32px));opacity:0;pointer-events:none;transition:.2s;z-index:90}
 .srv-note.on{opacity:1;transform:translate(-50%,0)}
 /* логотип PrintTop (адмінка й стартова сторінка) */
-.logo i{background:url(img/mark-light.svg?v=30) center/contain no-repeat;border-radius:0}
+.logo i{background:url(img/mark-light.svg?v=31) center/contain no-repeat;border-radius:0}
 .logo i::after{display:none}
 .tld{opacity:.6}.tld[hidden]{display:none}

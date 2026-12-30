@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>PrintTop — адмінка</title>
-<link rel="icon" href="img/favicon.svg?v=30" type="image/svg+xml">
+<link rel="icon" href="img/favicon.svg?v=31" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="app.css?v=30">
-<link rel="stylesheet" href="admin.css?v=30">
+<link rel="stylesheet" href="app.css?v=31">
+<link rel="stylesheet" href="admin.css?v=31">
 </head>
 <body>
 <header><div class="atop">
@@ -20,11 +20,11 @@
 
 <script>
 // нова версія сайту: браузер міг узяти сторінку з кешу — перевіряємо номер збірки й перезавантажуємо
-(function(){ var B='30'; if(B.indexOf('__')===0) return; fetch('version.txt?t='+Date.now(),{cache:'no-store'}).then(function(r){ return r.ok?r.text():''; }).then(function(v){ v=(v||'').trim(); var u=new URL(location.href);
+(function(){ var B='31'; if(B.indexOf('__')===0) return; fetch('version.txt?t='+Date.now(),{cache:'no-store'}).then(function(r){ return r.ok?r.text():''; }).then(function(v){ v=(v||'').trim(); var u=new URL(location.href);
   if(v&&v!==B&&u.searchParams.get('b')!==v){ u.searchParams.set('b',v); location.replace(u.toString()); } }).catch(function(){}); })();
 </script>
-<script src="shared.js?v=30"></script>
-<script src="viewer.js?v=30"></script>
+<script src="shared.js?v=31"></script>
+<script src="viewer.js?v=31"></script>
 <script>
 /* =====================================================================
    АДМІНКА + CRM. Тестові дані, в пам'яті сторінки.
@@ -163,7 +163,7 @@ function pDash(){
   const rem=(can('pay')||can('credit')||can('money'))?reminders():[];
   const pl=(n,a,b,c)=>{ const d=n%10, h=n%100; return d===1&&h!==11?a:d>1&&d<5&&(h<12||h>14)?b:c; };
   const hr=new Date().getHours(), late=work.filter(o=>dayKey(o.ready)<0).length, pq=prepQueue().length, mx=Math.max(1,...byStatus.map(x=>x[1].length)), bmx=Math.max(1,...buckets.map(b=>work.filter(b[1]).length));
-  let h=`<section class="ahero"><img src="img/macro.webp?v=30" alt=""><div><div class="d">${dstr(NOW)}, ${WD[NOW.getDay()]}</div><h1>${hr<5?'Доброї ночі':hr<12?'Доброго ранку':hr<18?'Доброго дня':'Доброго вечора'}, ${esc(ME().n.trim().split(' ')[0])}</h1><p>У роботі <b>${work.length}</b> ${pl(work.length,'замовлення','замовлення','замовлень')}, на перевірці <b>${pq}</b> ${pl(pq,'макет','макети','макетів')}${late?`, прострочено <b>${late}</b>`:''}.</p></div></section>`+
+  let h=`<section class="ahero"><img src="img/macro.webp?v=31" alt=""><div><div class="d">${dstr(NOW)}, ${WD[NOW.getDay()]}</div><h1>${hr<5?'Доброї ночі':hr<12?'Доброго ранку':hr<18?'Доброго дня':'Доброго вечора'}, ${esc(ME().n.trim().split(' ')[0])}</h1><p>У роботі <b>${work.length}</b> ${pl(work.length,'замовлення','замовлення','замовлень')}, на перевірці <b>${pq}</b> ${pl(pq,'макет','макети','макетів')}${late?`, прострочено <b>${late}</b>`:''}.</p></div></section>`+
   (rem.length?`<div class="card flush remind"><div class="bar"><b>Нагадування про оплату</b><span class="muted" style="font-size:13px">друк без оплати · ${fmt(rem.reduce((a,x)=>a+due(x.o),0))} грн</span></div><div class="tbl-wrap"><table class="tbl compact" style="min-width:560px"><thead><tr><th>Замовлення</th><th>Клієнт</th><th>Дата оплати</th><th class="r">Борг</th><th>Менеджер</th></tr></thead><tbody>
     ${rem.map(({o,d})=>`<tr class="row" data-go="order/${o.id}"><td><b>№${o.id}</b><small>${badge(o.st)}</small></td><td>${esc(cl(o.c).n)}<small>${cl(o.c).ph}</small></td><td>${dstr(o.credit.date)}<small>${remTxt(d)}</small></td><td class="r"><b style="color:var(--bad)">${fmt(due(o))}</b></td><td>${o.who?short(staffN(o.who)):'—'}</td></tr>`).join('')}</tbody></table></div></div>`:'')+
   `<div class="stats four">
