@@ -2,17 +2,17 @@
 <html lang="uk" data-theme="light">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="img/favicon.svg?v=26" type="image/svg+xml">
 <title>PrintTop — тестова версія</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700&family=Fira+Sans+Extra+Condensed:wght@500;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="app.css?v=25">
-<link rel="stylesheet" href="site.css?v=25">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="app.css?v=26">
+<link rel="stylesheet" href="site.css?v=26">
 <style>
 /* Вхідна сторінка тестової версії: дві картки-входи і тестові доступи. Кольори — з app.css */
 .start{max-width:960px;margin:0 auto;padding-block:40px 56px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:grid;gap:24px}
-.start h1{font:800 48px/1 var(--h);margin:0;text-wrap:balance}
+.start h1{font:600 40px/1.1 var(--f);letter-spacing:-.03em;margin:0;text-wrap:balance}
 .start .lead{color:var(--muted);margin:6px 0 0;max-width:62ch;font-size:15px}
 .doors{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
 .door{display:flex;flex-direction:column;gap:10px;background:var(--card);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow);padding:22px;color:var(--ink);transition:border-color .12s,transform .12s}
@@ -36,7 +36,7 @@
 
 <script>
 // нова версія сайту: браузер міг узяти сторінку з кешу — перевіряємо номер збірки й перезавантажуємо
-(function(){ var B='25'; if(B.indexOf('__')===0) return; fetch('version.txt?t='+Date.now(),{cache:'no-store'}).then(function(r){ return r.ok?r.text():''; }).then(function(v){ v=(v||'').trim(); var u=new URL(location.href);
+(function(){ var B='26'; if(B.indexOf('__')===0) return; fetch('version.txt?t='+Date.now(),{cache:'no-store'}).then(function(r){ return r.ok?r.text():''; }).then(function(v){ v=(v||'').trim(); var u=new URL(location.href);
   if(v&&v!==B&&u.searchParams.get('b')!==v){ u.searchParams.set('b',v); location.replace(u.toString()); } }).catch(function(){}); })();
 </script>
 <main class="start">
